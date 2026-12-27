@@ -37,3 +37,26 @@ def test_number_of_results(index):
 def test_hindi_words_are_searchable():
     orders = [make_order("a", "चाय का लेबल", None, text="चाय"), make_order("b", "Nuts", None, text="nuts")]
     assert ids(Index(orders, embed=word_embed).search("चाय"))[0] == "a"
+
+
+def test_saved_vectors_are_reused_and_only_new_text_is_embedded(tmp_path):
+    from fssai_rules.search import saved
+
+    seen = []
+
+    def counting(texts, kind):
+        seen.extend(texts)
+        return word_embed(texts, kind)
+
+    path = tmp_path / "vectors.npz"
+    first = saved(counting, path)(["a", "b"], "passage")
+    again = saved(counting, path)(["b", "c", "a"], "passage")
+    assert seen == ["a", "b", "c"]
+    assert (again[[2, 0]] == first).all() and (again[1] == word_embed(["c"], "passage")[0]).all()
+
+
+def test_questions_are_not_saved(tmp_path):
+    from fssai_rules.search import saved
+
+    saved(word_embed, tmp_path / "vectors.npz")(["private question"], "query")
+    assert list(tmp_path.iterdir()) == []
