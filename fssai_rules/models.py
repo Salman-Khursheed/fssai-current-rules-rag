@@ -21,6 +21,13 @@ class Order:
     file_no: str = ""
     valid_until: date | None = None
 
+    @property
+    def best_date(self) -> date | None:
+        """The date printed on the order, unless that is after it was listed."""
+        if self.own_date and self.listed_date:
+            return min(self.own_date, self.listed_date)
+        return self.own_date or self.listed_date
+
 
 @dataclass
 class Link:
