@@ -51,11 +51,23 @@ def download(orders: list[Order], folder: Path) -> list[str]:
     return [oid for oid, _, _ in failed]
 
 
+def sync(store: Store, catalogue: list[Order], scope: Path) -> list[Order]:
+    """Make the store hold exactly the orders marked yes, keeping text already read."""
+    with scope.open(encoding="utf-8-sig", newline="") as f:
+        topics = {row["id"]: row["topic"] for row in csv.DictReader(f)}
+    chosen = set(included_ids(scope))
+    for old in store.orders():
+        if old.id not in chosen:
+            store.remove_order(old.id)
+    orders = []
+    for listed in catalogue:
+        if listed.id in chosen:
+            order = store.get_order(listed.id) or listed
+            order.topic = topics[order.id]
+            store.save_order(order)
+            orders.append(order)
+    return orders
+
+
 if __name__ == "__main__":
-    chosen = set(included_ids(LABELS / "scope.csv"))
-    orders = [o for o in load_catalogue(latest_raw()) if o.id in chosen]
-    store = Store(DB)
-    for o in orders:
-        if not store.get_order(o.id):
-            store.save_order(o)
-    print("failed:", download(orders, DATA / "pdf"))
+    print("failed:", download(sync(Store(DB), load_catalogue(latest_raw()), LABELS / "scope.csv"), DATA / "pdf"))

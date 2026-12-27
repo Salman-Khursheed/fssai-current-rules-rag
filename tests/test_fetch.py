@@ -58,3 +58,25 @@ def test_missing_files_do_not_count_as_the_site_being_down(site, tmp_path):
     orders = [order(str(i)) for i in range(8)]
     pages.update({o.url: HTTPError(o.url, 404, "Not Found", None, None) for o in orders})
     assert len(fetch.download(orders, tmp_path / "pdf")) == 8
+
+
+def test_the_store_follows_the_scope_file(tmp_path):
+    from fssai_rules.fetch import sync
+    from fssai_rules.models import Order
+    from fssai_rules.store import Store
+
+    def order(i, **kw):
+        return Order(id=i, title=i, listed_date=None, url="u", **{"topic": "", **kw})
+
+    from .conftest import make_link
+
+    store = Store(tmp_path / "t.db")
+    store.save_order(order("kept", text="already read", topic="claims"))
+    store.save_order(order("dropped", text="x"))
+    store.replace_links("dropped", [make_link("dropped")])
+    scope = tmp_path / "scope.csv"
+    scope.write_text("id,topic,include\nkept,imports,yes\nadded,claims,yes\ndropped,claims,no\n", encoding="utf-8")
+    chosen = sync(store, [order("kept"), order("added"), order("dropped"), order("other")], scope)
+    assert [o.id for o in chosen] == ["kept", "added"]
+    assert {o.id: (o.topic, o.text) for o in store.orders()} == {"kept": ("imports", "already read"), "added": ("claims", "")}
+    assert store.links() == []

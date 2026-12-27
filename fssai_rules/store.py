@@ -50,6 +50,12 @@ class Store:
             rows = db.execute("SELECT body FROM orders ORDER BY id").fetchall()
         return [_load(Order, body, ORDER_DATES) for (body,) in rows]
 
+    def remove_order(self, order_id: str) -> None:
+        """Forget an order and the links read from it."""
+        with closing(self._connect()) as db, db:
+            db.execute("DELETE FROM orders WHERE id = ?", (order_id,))
+            db.execute("DELETE FROM links WHERE source_id = ?", (order_id,))
+
     def replace_links(self, source_id: str, links: list[Link]) -> None:
         with closing(self._connect()) as db, db:
             db.execute("DELETE FROM links WHERE source_id = ?", (source_id,))
