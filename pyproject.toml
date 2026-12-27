@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fssai-current-rules"
+version = "0.1.0"
+description = "RAG over FSSAI orders that knows which rules still apply"
+requires-python = ">=3.12"
+dependencies = [
+    "pymupdf", "rank-bm25", "sentence-transformers", "rapidfuzz", "pydantic",
+    "pandas", "streamlit", "groq", "pytest",
+]
+
+[tool.setuptools]
+packages = ["fssai_rules"]
+
+[tool.setuptools.package-data]
+fssai_rules = ["*.ps1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
