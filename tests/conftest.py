@@ -53,3 +53,38 @@ def ors_links():
         make_link(ORS_CLARIFICATION, "clarifies", target_id=ORS_WITHDRAWAL, **settled),
         make_link(ORS_CLARIFICATION, "confirms", target_id=ORS_APRIL_2022, **settled),
     ]
+
+
+def word_embed(texts, kind):
+    """A stand-in for the real model: texts sharing words are close."""
+    import re
+    import zlib
+
+    import numpy as np
+
+    out = np.zeros((len(texts), 256))
+    for row, text in zip(out, texts):
+        for word in re.findall(r"\w+", text.lower()):
+            row[zlib.crc32(word.encode()) % 256] += 1
+        row /= np.linalg.norm(row) or 1
+    return out
+
+
+@pytest.fixture
+def all_orders(ors_orders):
+    tea = make_order("tea", "Direction on labelling of tea", date(2021, 1, 1), text="Tea packets must show the grade.")
+    return ors_orders + [tea]
+
+
+@pytest.fixture
+def index(all_orders):
+    from fssai_rules.search import Index
+
+    return Index(all_orders, embed=word_embed)
+
+
+@pytest.fixture
+def tl(all_orders, ors_links):
+    from fssai_rules.timeline import Timeline
+
+    return Timeline(all_orders, ors_links, date(2026, 12, 27))

@@ -87,6 +87,24 @@ def related(order_id: str, links: list[Link], hops: int = 2, limit: int = 6) -> 
     return found[:limit]
 
 
+@dataclass
+class Timeline:
+    """The orders, their links and a date, kept together."""
+
+    orders: list[Order]
+    links: list[Link]
+    as_of: date
+
+    def __post_init__(self):
+        self.by_id = {o.id: o for o in self.orders}
+
+    def status(self, order_id: str) -> StatusResult:
+        return status(order_id, self.orders, self.links, self.as_of)
+
+    def related(self, order_id: str, hops: int = 2) -> list[str]:
+        return related(order_id, self.links, hops)
+
+
 if __name__ == "__main__":
     from .store import Store
     from .verify import apply_review, matched_links
