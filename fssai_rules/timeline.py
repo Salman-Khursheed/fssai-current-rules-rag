@@ -3,7 +3,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
 
-from .config import AS_OF, DB, LABELS
+from .config import DB
 from .models import Link, Order
 
 NEUTRAL = ("clarifies", "confirms")  # these never change an order's status
@@ -106,13 +106,11 @@ class Timeline:
 
 
 if __name__ == "__main__":
+    from .load import load_timeline
     from .store import Store
-    from .verify import apply_review, matched_links
 
-    store = Store(DB)
-    links, everything = matched_links(store)
-    links = apply_review(links, LABELS / "review.csv")
-    results = {o.id: status(o.id, everything, links, AS_OF) for o in store.orders()}
+    timeline = load_timeline()
+    results = {o.id: timeline.status(o.id) for o in Store(DB).orders()}
     print(Counter(r.status for r in results.values()))
     for oid, r in results.items():
         if r.status != "no_later_change_found":
