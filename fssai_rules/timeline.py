@@ -1,0 +1,101 @@
+"""Work out what became of an order. Plain rules, no LLM."""
+from collections import Counter
+from dataclasses import dataclass, field
+from datetime import date
+
+from .config import AS_OF, DB, LABELS
+from .models import Link, Order
+
+NEUTRAL = ("clarifies", "confirms")  # these never change an order's status
+
+
+@dataclass
+class StatusResult:
+    status: str
+    reasons: list[Link] = field(default_factory=list)
+
+
+def _in_effect(links: list[Link], dates: dict[str, date | None], as_of: date) -> list[Link]:
+    def started(link):
+        start = link.effective_date or dates.get(link.source_id)
+        return start is None or start <= as_of
+
+    return [l for l in links if started(l)]
+
+
+def _ends(order_id: str, end: date | None, links: list[Link], seen: frozenset = frozenset()) -> date | None:
+    """The last day after any extensions. None means open-ended."""
+    for link in links:
+        if end is None:
+            return None
+        if link.relation == "extends" and link.target_id == order_id and link.source_id not in seen:
+            later = _ends(link.source_id, link.until_date, links, seen | {order_id})
+            end = max(end, later) if later else None
+    return end
+
+
+def status(order_id: str, orders: list[Order], links: list[Link], as_of: date) -> StatusResult:
+    dates = {o.id: o.best_date for o in orders}
+    order = next(o for o in orders if o.id == order_id)
+    current = _in_effect(links, dates, as_of)
+    verified = [l for l in current if l.state == "verified"]
+    incoming = [l for l in verified if l.target_id == order_id]
+    cancelled = {l.target_id for l in verified if l.relation == "withdraws" and l.scope == "whole"}
+
+    endings = [l for l in incoming if l.relation in ("withdraws", "replaces") and l.scope == "whole"]
+    if endings:
+        sound = [l for l in endings if l.source_id not in cancelled]
+        return StatusResult("withdrawn_or_replaced", sound) if sound else StatusResult("uncertain", endings)
+
+    unsettled = [l for l in current if l.state == "needs_review" and l.relation not in NEUTRAL and order_id in l.candidates]
+    if unsettled or order.best_date is None:
+        return StatusResult("uncertain", unsettled)
+
+    paused = []
+    for l in incoming:
+        if l.relation == "pauses" and l.source_id not in cancelled:
+            end = _ends(l.source_id, l.until_date, verified)
+            if end is None or as_of <= end:
+                paused.append(l)
+    if paused:
+        return StatusResult("paused", paused)
+
+    if order.valid_until:
+        end = _ends(order_id, order.valid_until, verified)
+        if end and as_of > end:
+            return StatusResult("expired", [l for l in incoming if l.relation == "extends"])
+
+    changes = [l for l in incoming if l.relation == "amends" or l.relation in ("withdraws", "replaces")]
+    if changes:
+        return StatusResult("partly_changed", changes)
+    return StatusResult("no_later_change_found")
+
+
+def related(order_id: str, links: list[Link], hops: int = 2, limit: int = 6) -> list[str]:
+    """Orders connected to this one, nearest first, with those that change it before the rest."""
+    edges = [l for l in links if l.state == "verified" and l.target_type == "order"]
+    found, edge_of_search = [], [order_id]
+    for _ in range(hops):
+        reached = []
+        for here in edge_of_search:
+            incoming = sorted((l for l in edges if l.target_id == here), key=lambda l: l.relation in NEUTRAL)
+            neighbours = [l.source_id for l in incoming] + [l.target_id for l in edges if l.source_id == here]
+            reached += [n for n in neighbours if n != order_id and n not in found and n not in reached]
+        reached = list(dict.fromkeys(reached))
+        found += reached
+        edge_of_search = reached
+    return found[:limit]
+
+
+if __name__ == "__main__":
+    from .store import Store
+    from .verify import apply_review, matched_links
+
+    store = Store(DB)
+    links, everything = matched_links(store)
+    links = apply_review(links, LABELS / "review.csv")
+    results = {o.id: status(o.id, everything, links, AS_OF) for o in store.orders()}
+    print(Counter(r.status for r in results.values()))
+    for oid, r in results.items():
+        if r.status != "no_later_change_found":
+            print(oid, r.status, [l.source_id for l in r.reasons])
