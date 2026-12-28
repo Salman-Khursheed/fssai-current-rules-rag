@@ -113,6 +113,12 @@ First save FSSAI's own order lists. Open its [advisories](https://www.fssai.gov.
 .venv\Scripts\python -m fssai_rules.demo
 ```
 
+Once the database exists, you can ask your own question:
+
+```powershell
+.venv\Scripts\python -m fssai_rules.ask "Can I put a brand name in capitals on the front of my pack?"
+```
+
 `verify` writes links that the code could not match to `labels/review.csv`. The decisions there are tied to the model's exact wording, so a fresh extraction can leave some to settle again. Later commands print how many are waiting. If you save a newer order list, change `AS_OF` in `fssai_rules/config.py` too.
 
 `evaluate run final` skips answers already in `results/final_answers.csv`. To test from scratch, move that file and `final_to_grade.csv` away, then use `run final`, `sheet final`, fill in the grades and use `score final`.
