@@ -27,7 +27,7 @@ flowchart LR
 The LLM reads and writes. It does not decide what is still in force: plain code does that from links whose quoted sentence was found in the order. If nothing newer is found, the page says "no later change found", never "still valid".
 
 - 1,456 orders on FSSAI's list, 383 in scope, 366 with readable text (many are poor scans)
-- 189 checked links from one order to another, plus 42 to regulations
+- 188 checked links from one order to another, plus 42 to regulations
 - Questions in English, Hindi and Telugu
 
 ## Results
@@ -82,6 +82,15 @@ Link extraction was checked on 60 random orders against labels made by the secon
 - An order that ends older ones without naming them is missed unless someone adds the link.
 - "Partly changed" also covers harmless renewals, and orders whose last extension has already run out.
 - The live demo would use a different model (gpt-oss-120b through Groq), which has not been measured.
+
+## Correctness fixes after the frozen evaluation
+
+- **Timeline.** A change enters the historical timeline once the source order is dated on or before the cutoff and any explicit effective date has arrived. Related-order expansion uses the same cutoff. Deadline calculations use whole-order extensions from sources that have not been withdrawn. The end date remains inclusive.
+- **Relationship verification.** Exact quote matching uses word boundaries. OCR-tolerant matching checks the full quote against the aligned source passage. A date in an order's title counts only when its printed date is unknown or within seven days of it, and two orders that fit equally well are left for review. Automatic matches, review decisions and manually added links check that an order does not target itself or a later order. Review decisions can still name multiple targets.
+- **Retrieval and citations.** Empty indexes return no hits, and identical search expansions are ranked once. The answer request uses a single retrieval result to build the prompt and check citations. It declines when no orders are available or an inline order reference is missing from the verified citation list. The page uses those verified answer IDs to display sources. These checks verify order identity and prompt membership. Claim-level support still requires reading the cited orders.
+- **Evaluation.** A resumable answer file may contain a subset of the expected question and system pairs. Blinding and scoring require exactly one row per pair, and scoring also requires unique row numbers and a matching key. Blank, whitespace-only and missing order labels count as empty.
+
+The published evaluation still describes the frozen `eval-v1` run. The scorer reproduces the published metrics from the saved grades. Measuring answer quality after these fixes requires a new run and grading.
 
 ## Run it
 

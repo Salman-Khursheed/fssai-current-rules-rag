@@ -4,6 +4,7 @@ A: the three newest orders found by search.
 B: everything search found, with dates. The LLM decides what still applies.
 C: the same, plus the orders that changed them and the status worked out by the timeline.
 """
+import re
 from datetime import date
 
 from .config import CACHE
@@ -17,6 +18,7 @@ NEWEST = 3
 RELATED = 6
 OPENING = 4000  # characters shown from the start of each order; later parts are shown only if search found them
 DECLINED = "The orders I can see do not settle this question."
+_ORDER_ID = re.compile(r"(?:\d{4}-\d{2}-\d{2}|undated)-[0-9a-f]{6}", re.I)
 
 SYSTEM = """You answer questions about orders from FSSAI, India's food regulator, for people who run food businesses.
 
@@ -73,7 +75,9 @@ def _select(system: str, question: str, index: Index, timeline: Timeline,
         raise ValueError(f"unknown system: {system}")
     texts: dict[str, list[str]] = {}
     for chunk in index.search(question, also=words):
-        texts.setdefault(chunk.order_id, []).append(chunk.text.split("\n", 1)[1])
+        order = timeline.by_id.get(chunk.order_id)
+        if order is not None and (order.best_date is None or order.best_date <= timeline.as_of):
+            texts.setdefault(chunk.order_id, []).append(chunk.text.removeprefix(order.title + "\n"))
     found = list(texts)
     if system == "A":
         found = sorted(found, key=lambda i: _newest_first(timeline.by_id[i]), reverse=True)[:NEWEST]
@@ -103,6 +107,10 @@ def _status_note(order_id: str, timeline: Timeline) -> str:
 
 def build_context(system: str, question: str, index: Index, timeline: Timeline, words: str = "") -> str:
     order_ids, texts = _select(system, question, index, timeline, words)
+    return _render_context(system, order_ids, texts, timeline)
+
+
+def _render_context(system: str, order_ids: list[str], texts: dict[str, list[str]], timeline: Timeline) -> str:
     blocks = []
     for order_id in order_ids:
         order = timeline.by_id[order_id]
@@ -121,12 +129,25 @@ def answer(system: str, question: str, index: Index, timeline: Timeline, provide
     question = question.strip()
     if not question:
         return Answer(False, "Please type a question.")
+    if system not in SYSTEMS:
+        raise ValueError(f"unknown system: {system}")
+    if not index.chunks:
+        return Answer(False, DECLINED)
     words = search_words(question, provider)
-    shown = set(shown_orders(system, question, index, timeline, words))
-    context = build_context(system, question, index, timeline, words)
+    order_ids, texts = _select(system, question, index, timeline, words)
+    if not order_ids:
+        return Answer(False, DECLINED)
+    shown = set(order_ids)
+    context = _render_context(system, order_ids, texts, timeline)
     prompt = f"Today: {timeline.as_of}\n\n<orders>\n{context}\n</orders>\n\n<question>\n{question}\n</question>"
     data = ask(provider, SYSTEM, prompt, SCHEMA, CACHE)
-    citations, current, not_current = ([i for i in data[k] if i in shown] for k in ("citations", "current", "not_current"))
-    if data["answered"] and not citations:
+    citations, current, not_current = (
+        list(dict.fromkeys(i for i in data[k] if i in shown)) for k in ("citations", "current", "not_current")
+    )
+    reported = set(data["citations"])
+    inline = {i for bracket in re.findall(r"\[([^\[\]\n]+)\]", data["answer"])
+              for i in re.split(r"[,;\s]+", bracket)
+              if _ORDER_ID.fullmatch(i) or i in timeline.by_id or i in reported}
+    if (data["answered"] and not citations) or inline.difference(citations):
         return Answer(False, DECLINED)
     return Answer(data["answered"], data["answer"], current, not_current, citations)

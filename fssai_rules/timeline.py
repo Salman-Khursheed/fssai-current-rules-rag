@@ -17,19 +17,20 @@ class StatusResult:
 
 def _in_effect(links: list[Link], dates: dict[str, date | None], as_of: date) -> list[Link]:
     def started(link):
-        start = link.effective_date or dates.get(link.source_id)
-        return start is None or start <= as_of
+        issued = dates.get(link.source_id)
+        return (issued is None or issued <= as_of) and (link.effective_date is None or link.effective_date <= as_of)
 
     return [l for l in links if started(l)]
 
 
 def _ends(order_id: str, end: date | None, links: list[Link], seen: frozenset = frozenset()) -> date | None:
     """The last day after any extensions. None means open-ended."""
+    seen = seen | {order_id}
     for link in links:
         if end is None:
             return None
         if link.relation == "extends" and link.target_id == order_id and link.source_id not in seen:
-            later = _ends(link.source_id, link.until_date, links, seen | {order_id})
+            later = _ends(link.source_id, link.until_date, links, seen)
             end = max(end, later) if later else None
     return end
 
@@ -57,10 +58,14 @@ def _lost_its_purpose(order_id: str, verified: list[Link], seen: frozenset = fro
 def status(order_id: str, orders: list[Order], links: list[Link], as_of: date) -> StatusResult:
     dates = {o.id: o.best_date for o in orders}
     order = next(o for o in orders if o.id == order_id)
-    current = _in_effect(links, dates, as_of)
+    if order.best_date and order.best_date > as_of:
+        return StatusResult("uncertain")
+    current = _in_effect([l for l in links if l.target_type == "order" and l.source_id in dates], dates, as_of)
     verified = [l for l in current if l.state == "verified"]
     incoming = [l for l in verified if l.target_id == order_id]
     cancelled = {l.target_id for l in verified if l.relation == "withdraws" and l.scope == "whole"}
+    extensions = [l for l in verified if l.relation == "extends" and l.scope == "whole"
+                  and l.source_id not in cancelled]
 
     endings = _endings(order_id, verified)
     if endings:
@@ -74,16 +79,16 @@ def status(order_id: str, orders: list[Order], links: list[Link], as_of: date) -
     paused = []
     for l in incoming:
         if l.relation == "pauses" and l.source_id not in cancelled:
-            end = _ends(l.source_id, l.until_date, verified)
+            end = _ends(l.source_id, l.until_date, extensions)
             if end is None or as_of <= end:
                 paused.append(l)
     if paused:
         return StatusResult("paused", paused)
 
     if order.valid_until:
-        end = _ends(order_id, order.valid_until, verified)
+        end = _ends(order_id, order.valid_until, extensions)
         if end and as_of > end:
-            return StatusResult("expired", [l for l in incoming if l.relation == "extends"])
+            return StatusResult("expired", [l for l in extensions if l.target_id == order_id])
 
     changes = [l for l in incoming if l.relation in ("amends", "extends", "withdraws", "replaces")]
     sound = [l for l in changes if l.source_id not in cancelled]
@@ -130,7 +135,10 @@ class Timeline:
         return status(order_id, self.orders, self.links, self.as_of)
 
     def related(self, order_id: str, hops: int = 2) -> list[str]:
-        return related(order_id, self.links, hops)
+        dates = {o.id: o.best_date for o in self.orders}
+        known = [l for l in self.links if l.source_id in dates and l.target_id in dates
+                 and (dates[l.target_id] is None or dates[l.target_id] <= self.as_of)]
+        return related(order_id, _in_effect(known, dates, self.as_of), hops)
 
 
 if __name__ == "__main__":

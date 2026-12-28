@@ -16,6 +16,6 @@ def warn_unsettled(links) -> None:
 
 def load_timeline(store: Store | None = None) -> Timeline:
     links, orders = matched_links(store or Store(DB))
-    links = apply_review(links, LABELS / "review.csv") + added_links(LABELS / "added_links.csv", orders)
+    links = apply_review(links, LABELS / "review.csv", orders) + added_links(LABELS / "added_links.csv", orders)
     warn_unsettled(links)
     return Timeline(orders, links, AS_OF)

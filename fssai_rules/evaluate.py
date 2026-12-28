@@ -12,9 +12,22 @@ GRADES = ("stale", "correct", "citation_supports", "declined")
 RESULTS = ROOT / "results"
 
 
+def _validate_coverage(rows: pd.DataFrame, questions: pd.DataFrame, *, complete: bool = True) -> None:
+    if questions["id"].isna().any() or questions["id"].duplicated().any():
+        raise ValueError("question ids must be present and unique")
+    pairs = list(zip(rows["question_id"], rows["system"]))
+    actual = set(pairs)
+    expected = {(q, system) for q in questions["id"] for system in SYSTEMS}
+    if (len(actual) != len(pairs) or actual - expected or (complete and expected - actual)):
+        raise ValueError("invalid question/system coverage in evaluation rows")
+
+
 def collect_answers(questions: pd.DataFrame, ask_one, path: Path) -> pd.DataFrame:
     """ask_one(system, question) -> Answer. Each answer is saved at once, so a stopped run can carry on."""
-    rows = pd.read_csv(path, keep_default_na=False).to_dict("records") if path.exists() else []
+    columns = ["question_id", "system", "answer", "citations"]
+    saved = pd.read_csv(path, keep_default_na=False) if path.exists() else pd.DataFrame(columns=columns)
+    _validate_coverage(saved, questions, complete=False)
+    rows = saved.to_dict("records")
     done = {(r["question_id"], r["system"]) for r in rows}
     for q in questions.itertuples():
         for system in SYSTEMS:
@@ -24,11 +37,12 @@ def collect_answers(questions: pd.DataFrame, ask_one, path: Path) -> pd.DataFram
             rows.append(dict(question_id=q.id, system=system, answer=result.answer, citations=" ".join(result.citations)))
             path.parent.mkdir(parents=True, exist_ok=True)
             pd.DataFrame(rows).to_csv(path, index=False, lineterminator="\n")
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=columns)
 
 
 def make_blind_sheet(answers: pd.DataFrame, questions: pd.DataFrame, seed: int) -> tuple[pd.DataFrame, pd.DataFrame]:
     """A shuffled sheet to grade, and the key that says which system wrote each row."""
+    _validate_coverage(answers, questions)
     mixed = answers.sample(frac=1, random_state=seed).reset_index(drop=True)
     mixed["row"] = range(1, len(mixed) + 1)
     full = mixed.merge(questions, left_on="question_id", right_on="id", validate="many_to_one").sort_values("row")
@@ -38,6 +52,10 @@ def make_blind_sheet(answers: pd.DataFrame, questions: pd.DataFrame, seed: int) 
 
 def _read_grades(sheet: pd.DataFrame, key: pd.DataFrame, questions: pd.DataFrame) -> pd.DataFrame:
     grades = sheet[["row", *GRADES]].copy()
+    for rows in (grades, key):
+        if rows["row"].isna().any() or rows["row"].duplicated().any():
+            raise ValueError("missing or duplicate evaluation row numbers")
+    _validate_coverage(key, questions)
     for column in GRADES:
         typed = grades[column].fillna("").astype(str).str.strip().str.lower()
         bad = grades.loc[~typed.isin(["yes", "no"]), "row"].tolist()
@@ -46,16 +64,19 @@ def _read_grades(sheet: pd.DataFrame, key: pd.DataFrame, questions: pd.DataFrame
         grades[column] = (typed == "yes").astype(int)
     if set(grades["row"]) != set(key["row"]):
         raise ValueError("the sheet and the key do not have the same rows")
-    return grades.merge(key, on="row").merge(questions, left_on="question_id", right_on="id")
+    return grades.merge(key, on="row", validate="one_to_one").merge(
+        questions, left_on="question_id", right_on="id", validate="many_to_one"
+    )
 
 
 def _rows_for(measure: str, rows: pd.DataFrame) -> tuple[pd.DataFrame, str]:
     """Which rows count towards a measure, and which grade it uses."""
     # Told by the orders a question names, not its type, because translated questions are of every kind.
-    unanswerable = rows["correct_orders"] == ""
+    unanswerable = rows["correct_orders"].fillna("").astype(str).str.strip() == ""
+    has_dead_orders = rows["dead_orders"].fillna("").astype(str).str.strip() != ""
     return {
         "stale": (rows[rows["type"] == "changed"], "stale"),
-        "stale_with_translations": (rows[rows["dead_orders"] != ""], "stale"),
+        "stale_with_translations": (rows[has_dead_orders], "stale"),
         "correct": (rows, "correct"),
         "citation_supports": (rows[rows["declined"] == 0], "citation_supports"),
         "declined_rightly": (rows[unanswerable], "declined"),

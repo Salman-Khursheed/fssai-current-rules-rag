@@ -88,19 +88,27 @@ class Index:
     def __init__(self, orders: list[Order], embed=default_embed):
         self.chunks = [c for o in orders for c in chunks(o)]
         self._embed = embed
-        self._words = [_words(c.text) for c in self.chunks]
-        self._bm25 = BM25Plus(self._words)
-        self._vectors = np.asarray(embed([c.text for c in self.chunks], "passage"))
+        corpus = [_words(c.text) for c in self.chunks]
+        self._words = [set(words) for words in corpus]
+        self._bm25 = BM25Plus(corpus) if any(corpus) else None
+        self._vectors = np.asarray(embed([c.text for c in self.chunks], "passage")) if self.chunks else None
 
     def search(self, query: str, k: int = 8, also: str = "") -> list[Chunk]:
         """also: other words for the same question, searched beside it."""
-        rankings = [r for text in (query, also) if text.strip() for r in self._rank(text)]
+        if not self.chunks or k <= 0:
+            return []
+        queries = {query.strip().casefold(): query.strip()}
+        queries.setdefault(also.strip().casefold(), also.strip())
+        rankings = [r for text in queries.values() if text for r in self._rank(text)]
         return [self.chunks[i] for i in fuse(rankings)[:k]]
 
     def _rank(self, text: str) -> list[list[int]]:
-        words = _words(text)
-        word_scores = self._bm25.get_scores(words)
-        sharing = [i for i, w in enumerate(self._words) if set(words) & set(w)]
-        by_words = sorted(sharing, key=lambda i: -word_scores[i])
+        by_words = []
+        if self._bm25 is not None:
+            words = _words(text)
+            terms = set(words)
+            word_scores = self._bm25.get_scores(words)
+            sharing = [i for i, words in enumerate(self._words) if terms & words]
+            by_words = sorted(sharing, key=lambda i: -word_scores[i])
         meaning_scores = self._vectors @ np.asarray(self._embed([text], "query"))[0]
         return [by_words, np.argsort(-meaning_scores, kind="stable").tolist()]

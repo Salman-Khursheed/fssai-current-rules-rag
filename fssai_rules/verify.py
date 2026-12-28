@@ -10,7 +10,7 @@ from rapidfuzz import fuzz
 
 from .config import DB, LABELS
 from .extract import parse_date
-from .models import Link, Order
+from .models import RELATIONS, SCOPES, TARGET_TYPES, Link, Order
 from .scope import duplicates, latest_raw, load_catalogue
 from .store import Store
 
@@ -33,7 +33,16 @@ def _squash(s: str) -> str:
 
 def quote_in_text(quote: str, text: str) -> bool:
     quote, text = _squash(quote), _squash(text)
-    return bool(quote) and (quote in text or fuzz.partial_ratio(quote, text) >= QUOTE_MATCH)
+    if not quote or not text:
+        return False
+    pattern = (r"\b" if quote[0].isalnum() else "") + re.escape(quote) + (r"\b" if quote[-1].isalnum() else "")
+    if re.search(pattern, text):
+        return True
+    # Partial ratio locates the passage. Score the entire quote against that passage.
+    if len(quote) < 20:
+        return False
+    match = fuzz.partial_ratio_alignment(quote, text, score_cutoff=QUOTE_MATCH)
+    return match is not None and fuzz.ratio(quote, text[match.dest_start:match.dest_end]) >= QUOTE_MATCH
 
 
 def repair_date(raw: str) -> date | None:
@@ -55,9 +64,14 @@ def _words(s: str) -> set[str]:
     return set(re.findall(r"[a-z0-9]+", s.lower())) - _COMMON
 
 
-def _on_date(when: date, orders: list[Order]) -> list[Order]:
-    exact = [o for o in orders if o.own_date == when or when in map(parse_date, _DATES.findall(o.title))]
-    return exact or [o for o in orders if o.listed_date and timedelta(0) <= o.listed_date - when <= LISTED_WITHIN]
+def _on_date(when: date, orders: list[Order]) -> tuple[list[Order], ...]:
+    # A title may name an older order's date, so it counts only if the printed date is unknown or close to it.
+    exact = [o for o in orders if o.own_date == when or (
+        when in map(parse_date, _DATES.findall(o.title))
+        and (o.own_date is None or abs(o.own_date - when) <= LISTED_WITHIN))]
+    undated = [o for o in orders if o.own_date is None]
+    listed = [o for o in undated if o.listed_date and timedelta(0) <= o.listed_date - when <= LISTED_WITHIN]
+    return exact, listed
 
 
 def _same_document(link: Link, order: Order) -> bool:
@@ -70,16 +84,24 @@ def _same_document(link: Link, order: Order) -> bool:
 
 def _match_regulation(link: Link, regulations: list[dict]) -> Link:
     described = f"{link.target_subject} {link.target_date_raw}"
-    found = [r for r in regulations if r["year"] in described
+    found = [r for r in regulations if re.search(rf"\b{re.escape(r['year'])}\b", described)
              and re.search(rf"\b{re.escape(r['name'])}\b", described.replace("&", "and"), re.I)]
     if len(found) == 1:
         return replace(link, target_id=found[0]["id"], state="verified")
     return replace(link, state="external")
 
 
+def _can_target(source: Order, target: Order) -> bool:
+    return source.id != target.id and (
+        source.best_date is None or target.best_date is None or target.best_date <= source.best_date
+    )
+
+
 def match_target(link: Link, orders: list[Order], regulations: list[dict] = ()) -> Link:
-    source = next(o for o in orders if o.id == link.source_id)
-    if not quote_in_text(link.quote, source.text):
+    link = replace(link, target_id=None, candidates=())
+    source = next((o for o in orders if o.id == link.source_id), None)
+    if (source is None or link.relation not in RELATIONS or link.target_type not in TARGET_TYPES
+            or link.scope not in SCOPES or not quote_in_text(link.quote, source.text)):
         return replace(link, state="rejected")
     if link.target_type == "regulation":
         return _match_regulation(link, regulations)
@@ -88,11 +110,19 @@ def match_target(link: Link, orders: list[Order], regulations: list[dict] = ()) 
     when = link.target_date or repair_date(link.target_date_raw)
     if not when or (source.best_date and when > source.best_date):
         return replace(link, state="needs_review")
-    dated = _on_date(when, [o for o in orders if o.id != source.id])
-    same = [o for o in dated if _same_document(link, o)]
-    if len(same) == 1:
-        return replace(link, target_id=same[0].id, target_date=when, state="verified")
-    return replace(link, target_date=when, state="needs_review", candidates=tuple(o.id for o in same or dated))
+    eligible = [o for o in orders if _can_target(source, o)]
+    dated = _on_date(when, eligible)
+    # A date match matters only alongside a matching file number or subject.
+    for tier in dated:
+        same = [o for o in tier if _same_document(link, o)]
+        if len(same) == 1:
+            return replace(link, target_id=same[0].id, target_date=when, state="verified")
+        if same:
+            return replace(link, target_date=when, state="needs_review", candidates=tuple(o.id for o in same))
+    conflicts = [o for o in eligible if o.own_date and o.own_date != when and o.listed_date
+                 and timedelta(0) <= o.listed_date - when <= LISTED_WITHIN and _same_document(link, o)]
+    candidates = conflicts or next((tier for tier in dated if tier), [])
+    return replace(link, target_date=when, state="needs_review", candidates=tuple(o.id for o in candidates))
 
 
 def score_links(found: list[Link], gold: list[Link]) -> dict:
@@ -134,14 +164,21 @@ def write_review(links: list[Link], orders: list[Order], path: Path) -> None:
                                   decision=made.get(_key(l), "")))
 
 
-def apply_review(links: list[Link], path: Path) -> list[Link]:
+def apply_review(links: list[Link], path: Path, orders: list[Order] | None = None) -> list[Link]:
     made, settled = _decisions(path), []
+    known = {o.id: o for o in orders} if orders is not None else None
     for l in links:
         choice = made.get(_key(l), "") if l.state == "needs_review" else ""
         if choice.lower() == "none":
             settled.append(replace(l, state="rejected", candidates=()))
         elif choice:
-            settled += [replace(l, state="verified", target_id=i.strip(), candidates=()) for i in choice.split(";")]
+            targets = dict.fromkeys(i.strip() for i in choice.split(";"))
+            for target in targets:
+                if (not target or target == l.source_id or l.target_type != "order"
+                        or (known is not None and (l.source_id not in known or target not in known
+                                                   or not _can_target(known[l.source_id], known[target])))):
+                    raise ValueError(f"invalid order in {path.name}: {l.source_id} -> {target}")
+                settled.append(replace(l, state="verified", target_id=target, candidates=()))
         else:
             settled.append(l)
     return settled
@@ -157,6 +194,8 @@ def added_links(path: Path, orders: list[Order]) -> list[Link]:
             source, target = known.get(r["source_id"]), known.get(r["target_id"])
             if not source or not target:
                 raise ValueError(f"unknown order in {path.name}: {r['source_id']} -> {r['target_id']}")
+            if r["relation"] not in RELATIONS or not _can_target(source, target):
+                raise ValueError(f"invalid relationship in {path.name}: {source.id} -> {target.id} ({r['relation']})")
             if not quote_in_text(r["quote"], source.text):
                 raise ValueError(f"the quote is not in {source.id}")
             links.append(Link(source.id, r["relation"], "order", target.id, target.best_date, "", target.title, "",
