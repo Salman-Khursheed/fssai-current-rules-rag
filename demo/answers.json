@@ -2,7 +2,7 @@
  {
   "question": "Can I use the word ORS in the brand name of my fruit drink if I print a warning?",
   "answered": true,
-  "answer": "No. A warning does not make it allowed. You cannot use \"ORS\" in your fruit drink's brand or product name, even as part of a trademark or with a prefix or suffix. FSSAI says this misleads consumers, makes the product misbranded and is punishable under the FSS Act [2025-10-15-159b0f]. You are directed to remove the word from your products and comply with the labelling and advertising rules [2025-10-15-159b0f].\n\nYou may remember that FSSAI once allowed such trademarked names with a \"NOT an ORS formula as recommended by WHO\" warning, under its July 2022 and February 2024 orders. Both were withdrawn with immediate effect on 14 October 2025 [2025-10-14-2e9159] [2025-10-15-159b0f].\n\nThe April 2022 direction against using \"ORS\" or similar terms on labels or in advertisements remains in effect [2022-04-11-11dc94] [2025-10-15-159b0f]. I found no later change to this position in the orders shown.",
+  "answer": "No. A warning does not make it allowed. You cannot use \"ORS\" in your fruit drink's brand or product name, whether alone, with a prefix or suffix, or as part of a trademark. [2025-10-15-159b0f]\n\nYou may remember that FSSAI once allowed this with a \"NOT an ORS formula as recommended by WHO\" declaration. Those permissions, dated 14 July 2022 and 2 February 2024, were withdrawn with immediate effect on 14 October 2025. [2025-10-14-2e9159] [2025-10-15-159b0f]\n\nThe 8 April 2022 direction against using \"ORS\" or similar terms on labels or in advertising still applies. [2022-04-11-11dc94] [2025-10-15-159b0f]\n\nFSSAI says such use makes the product misbranded and misleading, punishable under Sections 52 and 53 of the FSS Act. Remove \"ORS\" from your labels and advertising. [2025-10-15-159b0f]\n\nI found no later change to this position in the orders shown.",
   "as_of": "2026-12-27",
   "orders": [
    {
@@ -11,15 +11,8 @@
     "date": "2022-04-08",
     "url": "https://www.fssai.gov.in/docs/food-law/advisory/6253ddfde2161Direction_advertisement_ORS_11_04_2022.pdf",
     "listing_date_only": false,
-    "status": "partly_changed",
-    "reasons": [
-     {
-      "relation": "amends",
-      "quote": "In view of above, and considering that the FB()s have valid trademarks granted under the Trade Marks Act, 1999, it has been decided to allow those FBOs with valid trademarks to manufacture such products under their respective Trademarked names till the decision of the CGPDTM is received.",
-      "url": "https://www.fssai.gov.in/docs/food-law/advisory/62d533f8adb0fOrder_ORS_Name_18_07_2022.pdf",
-      "date": "2022-07-14"
-     }
-    ]
+    "status": "no_later_change_found",
+    "reasons": []
    },
    {
     "id": "2022-07-18-77fd64",
@@ -316,7 +309,7 @@
  {
   "question": "क्या मैं अपने जूस के ब्रांड नाम में ORS शब्द इस्तेमाल कर सकता हूँ?",
   "answered": true,
-  "answer": "नहीं। आप अपने जूस के ब्रांड या उत्पाद नाम में \"ORS\" इस्तेमाल नहीं कर सकते। यह रोक तब भी है जब उसके आगे-पीछे कोई और शब्द जुड़ा हो, वह ट्रेडमार्क का हिस्सा हो, या साथ में चेतावनी लिखी हो। FSSAI के अनुसार ऐसा उत्पाद भ्रामक और \"misbranded\" है, जिस पर धारा 52 और 53 के तहत दंड हो सकता है [2025-10-15-159b0f]।\n\nपहले ट्रेडमार्क वालों को कुछ शर्तों पर छूट थी (14 जुलाई 2022 और 2 फरवरी 2024 के आदेश)। 14 अक्टूबर 2025 को दोनों छूटें तुरंत प्रभाव से वापस ले ली गईं [2025-10-14-2e9159] [2025-10-15-159b0f]।\n\n8 अप्रैल 2022 का निर्देश, जो लेबल और विज्ञापन में \"ORS\" या उससे मिलते-जुलते शब्दों पर रोक लगाता है, लागू रहेगा [2022-04-11-11dc94] [2025-10-15-159b0f]। दिखाए गए आदेशों में इसके बाद कोई बदलाव नहीं मिला।",
+  "answer": "नहीं। आप अपने जूस के ब्रांड या उत्पाद नाम में \"ORS\" इस्तेमाल नहीं कर सकते, न अकेले, न किसी उपसर्ग/प्रत्यय के साथ, और न ट्रेडमार्क का हिस्सा होने पर। FSSAI ने सभी खाद्य कारोबारियों को यह शब्द हटाने का निर्देश दिया है। ऐसा उत्पाद \"मिसब्रांडेड\" माना जाएगा और दंड हो सकता है। [2025-10-15-159b0f]\n\n\"ORS\" से मिलते-जुलते शब्द, या लेबल या विज्ञापन में उत्पाद को ORS जैसा दिखाना भी मना है। [2022-04-11-11dc94]\n\nपहले \"यह WHO का ORS फ़ॉर्मूला नहीं है\" जैसी घोषणा के साथ ट्रेडमार्क वाले नामों को अनुमति थी। 14 जुलाई 2022 और 2 फ़रवरी 2024 के वे आदेश 14 अक्टूबर 2025 को वापस ले लिए गए। इसलिए अब ऐसी घोषणा लगाने से भी अनुमति नहीं मिलती। [2025-10-14-2e9159] [2025-10-15-159b0f]\n\nदिखाए गए आदेशों में इसके बाद कोई बदलाव नहीं मिला।",
   "as_of": "2026-12-27",
   "orders": [
    {
@@ -325,15 +318,8 @@
     "date": "2022-04-08",
     "url": "https://www.fssai.gov.in/docs/food-law/advisory/6253ddfde2161Direction_advertisement_ORS_11_04_2022.pdf",
     "listing_date_only": false,
-    "status": "partly_changed",
-    "reasons": [
-     {
-      "relation": "amends",
-      "quote": "In view of above, and considering that the FB()s have valid trademarks granted under the Trade Marks Act, 1999, it has been decided to allow those FBOs with valid trademarks to manufacture such products under their respective Trademarked names till the decision of the CGPDTM is received.",
-      "url": "https://www.fssai.gov.in/docs/food-law/advisory/62d533f8adb0fOrder_ORS_Name_18_07_2022.pdf",
-      "date": "2022-07-14"
-     }
-    ]
+    "status": "no_later_change_found",
+    "reasons": []
    },
    {
     "id": "2022-07-18-77fd64",
@@ -402,7 +388,7 @@
  {
   "question": "నా పండ్ల రసం బ్రాండ్ పేరులో ORS అనే పదం వాడవచ్చా?",
   "answered": true,
-  "answer": "**వాడకూడదు.** మీ పండ్ల రసం పేరులో \"ORS\" అనే పదం ఒంటరిగా గానీ, ముందు లేదా వెనుక ఇతర పదాలతో గానీ, ట్రేడ్‌మార్క్‌లో భాగంగా గానీ ఉండకూడదు. దాన్ని తొలగించాలని FSSAI ఆదేశించింది. [2025-10-15-159b0f]\n\nఅలా వాడితే ఉత్పత్తిని తప్పుదారి పట్టించేదిగా, \"misbranded\"గా పరిగణిస్తారు. FSS చట్టంలోని సెక్షన్లు 52, 53 కింద శిక్ష పడవచ్చు. [2025-10-15-159b0f]\n\nORSను పోలిన పదాలు వాడటం, లేబుల్ లేదా ప్రకటనలో ఉత్పత్తిని ORSగా చూపడం కూడా నిషేధమే. [2022-04-11-11dc94]\n\n**పాత అనుమతులు ఇప్పుడు లేవు:** ట్రేడ్‌మార్క్ ఉన్నవారు \"ఇది WHO సిఫార్సు చేసిన ORS కాదు\" అనే హెచ్చరికతో వాడవచ్చని 14-07-2022, 02-02-2024 ఆదేశాలు చెప్పాయి. వాటిని 14-10-2025 ఆదేశాలు తక్షణమే ఉపసంహరించాయి. కాబట్టి ఆ హెచ్చరిక ముద్రించినా సరిపోదు. [2025-10-14-2e9159] [2025-10-15-159b0f]\n\nచూపిన ఆదేశాల్లో దీని తర్వాత ఎలాంటి మార్పు కనిపించలేదు.",
+  "answer": "లేదు. మీ పండ్ల రసం పేరులో \"ORS\" వాడకూడదు. విడిగా గానీ, ముందు లేదా వెనుక ఇతర పదాలు చేర్చి గానీ, ట్రేడ్‌మార్క్‌లో భాగంగా గానీ అనుమతి లేదు. ఉత్పత్తుల నుంచి ఆ పదాన్ని తొలగించాలి. అలా వాడితే అది తప్పుదోవ పట్టించే, \"misbranded\" ఆహారంగా పరిగణించబడి, FSS చట్టంలోని సెక్షన్ 52, 53 కింద శిక్షార్హం [2025-10-15-159b0f]. లేబుళ్లతో పాటు ప్రకటనల్లో కూడా ఇది నిషేధం [2022-04-11-11dc94].\n\n\"WHO సిఫార్సు చేసిన ORS కాదు\" అనే హెచ్చరికతో ట్రేడ్‌మార్క్ పేరు వాడవచ్చన్న పాత అనుమతి (14 జూలై 2022, 2 ఫిబ్రవరి 2024 ఆదేశాలు) ఇప్పుడు లేదు. 14 అక్టోబర్ 2025 ఆదేశం వాటిని వెంటనే ఉపసంహరించింది [2025-10-14-2e9159][2025-10-15-159b0f]. ఆ తర్వాత ఎలాంటి మార్పు కనిపించలేదు.",
   "as_of": "2026-12-27",
   "orders": [
    {
@@ -411,15 +397,8 @@
     "date": "2022-04-08",
     "url": "https://www.fssai.gov.in/docs/food-law/advisory/6253ddfde2161Direction_advertisement_ORS_11_04_2022.pdf",
     "listing_date_only": false,
-    "status": "partly_changed",
-    "reasons": [
-     {
-      "relation": "amends",
-      "quote": "In view of above, and considering that the FB()s have valid trademarks granted under the Trade Marks Act, 1999, it has been decided to allow those FBOs with valid trademarks to manufacture such products under their respective Trademarked names till the decision of the CGPDTM is received.",
-      "url": "https://www.fssai.gov.in/docs/food-law/advisory/62d533f8adb0fOrder_ORS_Name_18_07_2022.pdf",
-      "date": "2022-07-14"
-     }
-    ]
+    "status": "no_later_change_found",
+    "reasons": []
    },
    {
     "id": "2022-07-18-77fd64",

@@ -66,8 +66,12 @@ def status(order_id: str, orders: list[Order], links: list[Link], as_of: date) -
             return StatusResult("expired", [l for l in incoming if l.relation == "extends"])
 
     changes = [l for l in incoming if l.relation in ("amends", "extends", "withdraws", "replaces")]
-    if changes:
-        return StatusResult("partly_changed", changes)
+    sound = [l for l in changes if l.source_id not in cancelled]
+    if sound:
+        return StatusResult("partly_changed", sound)
+    # Only cancelled orders changed it. It stands as before if a later order says so; otherwise nobody has said.
+    if changes and not any(l.relation == "confirms" and l.source_id not in cancelled for l in incoming):
+        return StatusResult("uncertain", changes)
     return StatusResult("no_later_change_found")
 
 

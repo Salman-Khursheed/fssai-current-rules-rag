@@ -125,3 +125,16 @@ def test_an_order_whose_deadline_was_moved_counts_as_changed():
     orders, links = pair("extends", until_date=date(2024, 12, 31))
     found = status("old", orders, links, TODAY)
     assert found.status == "partly_changed" and found.reasons == links
+
+
+def test_a_change_made_by_a_cancelled_order_no_longer_counts():
+    orders = [make_order("old", "Old", date(2022, 4, 8)), make_order("change", "Change", date(2022, 7, 14)),
+              make_order("end", "End", date(2025, 10, 14))]
+    links = [make_link("change", relation="amends", target_id="old", state="verified"),
+             make_link("end", relation="withdraws", target_id="change", state="verified")]
+    assert status("old", orders, links, TODAY).status == "uncertain"
+    confirmed = links + [make_link("end", relation="confirms", target_id="old", state="verified")]
+    assert status("old", orders, confirmed, TODAY).status == "no_later_change_found"
+    other = links + [make_link("end", relation="amends", target_id="old", state="verified")]
+    result = status("old", orders, other, TODAY)
+    assert result.status == "partly_changed" and [l.source_id for l in result.reasons] == ["end"]
