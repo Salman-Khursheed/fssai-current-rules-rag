@@ -62,26 +62,36 @@ with right:
     st.markdown(f"#### {order.title}")
     st.caption(f"Listed {order.listed_date or 'on an unknown date'} · {current}")
     st.write("Does **this order itself** do something to an earlier document? Add each one, then finish.")
-    with st.form(f"add-{current}", clear_on_submit=True):
-        relation = st.selectbox("What it does", RELATIONS, index=None, format_func=lambda r: f"{r}: {MEANING[r]}")
-        orders = targets_for(order, catalogue())
+    # Not an st.form: a form keeps unsent entries to itself, so Finish could not see them.
+    entry = f"{current}-{st.session_state.setdefault('entries', 0)}"
+    with st.container(border=True):
+        relation = st.selectbox("What it does", RELATIONS, index=None, key=f"relation-{entry}",
+                                format_func=lambda r: f"{r}: {MEANING[r]}")
         options = {"Another document, not in this list": ("other", ""), "An FSSAI order I can't find here": ("order", "")}
         options |= {f"Regulation: {r['name']} {r['year']}": ("regulation", r["id"]) for r in load_regulations()}
-        options |= {f"{o.listed_date or 'undated'} · {o.title} · {o.id[-6:]}": ("order", o.id) for o in orders}
-        chosen = st.selectbox("Which document (type to search)", list(options), index=None)
-        scope = st.radio("How much of it", SCOPES, horizontal=True)
-        quote = st.text_area("The sentence that proves it")
-        if st.form_submit_button("Add this link"):
-            if relation and chosen and quote.strip():
+        options |= {f"{o.listed_date or 'undated'} · {o.title} · {o.id[-6:]}": ("order", o.id)
+                    for o in targets_for(order, catalogue())}
+        chosen = st.selectbox("Which document (type to search)", list(options), index=None, key=f"target-{entry}")
+        scope = st.radio("How much of it", SCOPES, horizontal=True, key=f"scope-{entry}")
+        quote = st.text_area("The sentence that proves it", key=f"quote-{entry}").strip()
+        if st.button("Add this link"):
+            if relation and chosen and quote:
                 target = options[chosen]
-                links.append(dict(relation=relation, target_type=target[0], target_id=target[1], scope=scope, quote=quote.strip()))
-            else:
-                st.error("Choose what it does and which document, and give the sentence.")
+                links.append(dict(relation=relation, target_type=target[0], target_id=target[1], scope=scope, quote=quote))
+                st.session_state["entries"] += 1
+                st.rerun()
+            st.error("Choose what it does and which document, and give the sentence.")
     for number, link in enumerate(links):
         st.info(f"{link['relation']} ({link['scope']}): {link['target_id'] or link['target_type']}\n\n{link['quote']}")
         if st.button("Remove", key=f"remove-{current}-{number}"):
             links.pop(number)
             st.rerun()
-    if st.button(f"Finish: {len(links)} link(s)" if links else "Finish: this order changes nothing", type="primary"):
-        finish(GOLD, current, links)
-        st.rerun()
+    nothing = not links and st.checkbox("I read this order and it changes no earlier document", key=f"nothing-{current}")
+    if st.button(f"Finish with {len(links)} link(s)" if links else "Finish: this order changes nothing", type="primary"):
+        if relation or chosen or quote:
+            st.error('You have started a link. Click "Add this link" first, or clear the boxes.')
+        elif not links and not nothing:
+            st.error("Tick the box above to confirm that this order changes nothing.")
+        else:
+            finish(GOLD, current, links)
+            st.rerun()
