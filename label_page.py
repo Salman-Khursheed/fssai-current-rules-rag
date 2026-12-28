@@ -55,8 +55,11 @@ with left:
     for number in range(first - 1, min(pages, first + 2)):
         st.image(picture(pdf, number), width="stretch")
 
+    with st.expander("Text to copy from (read by OCR, so expect spelling damage)"):
+        st.text(order.text)
+
 with right:
-    st.subheader(order.title)
+    st.markdown(f"#### {order.title}")
     st.caption(f"Listed {order.listed_date or 'on an unknown date'} · {current}")
     st.write("Does **this order itself** do something to an earlier document? Add each one, then finish.")
     with st.form(f"add-{current}", clear_on_submit=True):
