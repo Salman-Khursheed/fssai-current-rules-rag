@@ -1,6 +1,8 @@
 import csv
 from datetime import date
 
+import pytest
+
 from fssai_rules.verify import (apply_review, match_target, quote_in_text, repair_date, score_links, write_review)
 
 from .conftest import (ORS_APRIL_2022, ORS_FEB_2024, ORS_JULY_2022, ORS_WITHDRAWAL, WITHDRAWN, make_link, make_order)
@@ -132,3 +134,22 @@ def test_a_blanket_change_can_be_settled_as_several_orders(tmp_path):
     path.write_text(f"key,decision\n{verify._key(link)},a; b\n", encoding="utf-8")
     settled = verify.apply_review([link], path)
     assert [(l.target_id, l.state) for l in settled] == [("a", "verified"), ("b", "verified")]
+
+
+def test_an_added_link_needs_a_sentence_that_is_really_in_the_newer_order(tmp_path):
+    from fssai_rules.verify import added_links
+
+    orders = [make_order("new", "Thresholds", date(2026, 3, 13), text="This supersedes all other\nearlier orders on turnover."),
+              make_order("old", "Table", date(2012, 2, 5), text="Rs 12 lakh")]
+    path = tmp_path / "added_links.csv"
+    head = "source_id,relation,target_id,quote\n"
+    path.write_text(head + "new,amends,old,This supersedes all other earlier orders on turnover.\n", encoding="utf-8")
+    [link] = added_links(path, orders)
+    assert (link.source_id, link.relation, link.target_id, link.state) == ("new", "amends", "old", "verified")
+    path.write_text(head + "new,amends,old,This cancels everything.\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        added_links(path, orders)
+    path.write_text(head + "new,amends,typo,This supersedes all other earlier orders on turnover.\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        added_links(path, orders)
+    assert added_links(tmp_path / "none.csv", orders) == []

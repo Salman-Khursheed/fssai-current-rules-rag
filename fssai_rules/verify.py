@@ -147,6 +147,23 @@ def apply_review(links: list[Link], path: Path) -> list[Link]:
     return settled
 
 
+def added_links(path: Path, orders: list[Order]) -> list[Link]:
+    """Links for orders that end older rules without naming them. Each needs a sentence found in the newer order."""
+    if not path.exists():
+        return []
+    known, links = {o.id: o for o in orders}, []
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            source, target = known.get(r["source_id"]), known.get(r["target_id"])
+            if not source or not target:
+                raise ValueError(f"unknown order in {path.name}: {r['source_id']} -> {r['target_id']}")
+            if not quote_in_text(r["quote"], source.text):
+                raise ValueError(f"the quote is not in {source.id}")
+            links.append(Link(source.id, r["relation"], "order", target.id, target.best_date, "", target.title, "",
+                              r["quote"], source.best_date, None, "verified"))
+    return links
+
+
 def load_regulations() -> list[dict]:
     with (LABELS / "regulations.csv").open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
