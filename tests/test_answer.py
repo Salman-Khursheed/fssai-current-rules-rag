@@ -17,7 +17,7 @@ def small_index_without_withdrawal(ors_orders):
 @pytest.fixture
 def fake_llm(tmp_path, monkeypatch):
     monkeypatch.setattr(module, "CACHE", tmp_path)
-    base = dict(answered=True, answer="No.", current=[], not_current=[], citations=[ORS_CLARIFICATION])
+    base = dict(answered=True, answer="No.", current=[], not_current=[], citations=[ORS_CLARIFICATION], words="")
     fake = SimpleNamespace(name="fake", model="m", calls=0, reply=base, seen=None)
 
     def call(system, prompt, schema):
@@ -83,3 +83,35 @@ def test_every_system_gets_the_same_instructions(fake_llm, index, tl):
         answer(system, "ORS?", index, tl, fake_llm)
         assert fake_llm.seen[0] == SYSTEM
     assert "timeline" not in SYSTEM.lower() and "status" not in SYSTEM.lower()
+
+
+def test_every_system_sees_the_start_of_an_order_and_later_matches(ors_orders):
+    import copy
+
+    from fssai_rules.timeline import Timeline
+
+    order = copy.copy(ors_orders[0])
+    order.text = "Turnover limits. " + "filler " * 300 + "The limit is 1.5 crore. " + "filler " * 700 + "zebra rule. " + "filler " * 300
+    index = Index([order], embed=word_embed)
+    timeline = Timeline([order], [], ors_orders[0].best_date)
+    for system in "ABC":
+        context = build_context(system, "zebra", index, timeline)
+        assert "Turnover limits" in context and "1.5 crore" in context and "zebra rule" in context
+        assert context.count("Turnover limits") == 1
+
+
+def test_every_system_searches_with_the_same_extra_words(fake_llm, index, tl):
+    fake_llm.returns(words="tea grade")
+    for system in "ABC":
+        answer(system, "ORS?", index, tl, fake_llm)
+        assert "Order id: tea" in fake_llm.seen[1] or system == "A"
+    assert fake_llm.calls == 4  # one search call, reused by all three, then one answer each
+
+
+def test_the_page_lists_an_order_found_only_by_the_extra_words(fake_llm, ors_orders, tl, monkeypatch):
+    from fssai_rules.present import describe
+
+    monkeypatch.setattr(Index, "search", lambda self, query, k=8, also="": [c for c in self.chunks if c.order_id == ORS_APRIL_2022] if also else [])
+    fake_llm.returns(words="label", citations=[ORS_APRIL_2022])
+    index = Index(ors_orders, embed=word_embed)
+    assert ORS_APRIL_2022 in [o["id"] for o in describe("sachet?", index, tl, fake_llm)["orders"]]

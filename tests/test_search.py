@@ -60,3 +60,10 @@ def test_questions_are_not_saved(tmp_path):
 
     saved(word_embed, tmp_path / "vectors.npz")(["private question"], "query")
     assert list(tmp_path.iterdir()) == []
+
+
+def test_extra_search_words_find_what_the_question_does_not_say():
+    orders = [make_order("a", "Turnover thresholds", None, text="turnover"), make_order("b", "Sales tax", None, text="sells a year")]
+    index = Index(orders, embed=word_embed)
+    assert ids(index.search("sells a year"))[0] == "b"
+    assert ids(index.search("sells", also="turnover thresholds"))[0] == "a"

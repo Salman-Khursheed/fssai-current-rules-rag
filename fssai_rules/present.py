@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from .answer import answer, shown_orders
+from .answer import answer, search_words, shown_orders
 from .config import DB, ROOT
 from .timeline import Timeline
 
@@ -16,7 +16,7 @@ def describe(question: str, index, timeline: Timeline, provider) -> dict:
         return dict(question=question, answered=False, answer=result.answer, as_of=str(timeline.as_of), orders=[])
     relevant = {*result.citations, *result.current, *result.not_current}
     orders = []
-    for order_id in shown_orders("C", question, index, timeline):
+    for order_id in shown_orders("C", question, index, timeline, search_words(question, provider)):
         if order_id not in relevant:
             continue
         order, state = timeline.by_id[order_id], timeline.status(order_id)

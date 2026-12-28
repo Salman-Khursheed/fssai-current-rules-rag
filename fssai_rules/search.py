@@ -92,11 +92,15 @@ class Index:
         self._bm25 = BM25Plus(self._words)
         self._vectors = np.asarray(embed([c.text for c in self.chunks], "passage"))
 
-    def search(self, query: str, k: int = 8) -> list[Chunk]:
-        words = _words(query)
+    def search(self, query: str, k: int = 8, also: str = "") -> list[Chunk]:
+        """also: other words for the same question, searched beside it."""
+        rankings = [r for text in (query, also) if text.strip() for r in self._rank(text)]
+        return [self.chunks[i] for i in fuse(rankings)[:k]]
+
+    def _rank(self, text: str) -> list[list[int]]:
+        words = _words(text)
         word_scores = self._bm25.get_scores(words)
         sharing = [i for i, w in enumerate(self._words) if set(words) & set(w)]
         by_words = sorted(sharing, key=lambda i: -word_scores[i])
-        meaning_scores = self._vectors @ np.asarray(self._embed([query], "query"))[0]
-        by_meaning = np.argsort(-meaning_scores, kind="stable").tolist()
-        return [self.chunks[i] for i in fuse([by_words, by_meaning])[:k]]
+        meaning_scores = self._vectors @ np.asarray(self._embed([text], "query"))[0]
+        return [by_words, np.argsort(-meaning_scores, kind="stable").tolist()]
