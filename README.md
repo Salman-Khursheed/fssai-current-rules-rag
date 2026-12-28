@@ -1,4 +1,4 @@
-# FSSAI Current Rules
+# FSSAI Current Rules: an LLM and RAG project
 
 Ask a question about India's food rules and get an answer based on the rule that applies **now**, with the order that proves it.
 

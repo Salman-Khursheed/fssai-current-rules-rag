@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "fssai-current-rules"
+name = "fssai-current-rules-rag"
 version = "0.1.0"
 description = "RAG over FSSAI orders that knows which rules still apply"
 requires-python = ">=3.12"
