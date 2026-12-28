@@ -109,3 +109,11 @@ def test_review_file_keeps_decisions_and_applies_them(tmp_path, ors_orders):
     settled = apply_review([unsettled, blanket], path)
     assert (settled[0].state, settled[0].target_id) == ("verified", ORS_JULY_2022)
     assert settled[1].state == "rejected"
+
+
+def test_repeated_entries_are_not_possible_targets(tmp_path):
+    from fssai_rules.scope import duplicates
+
+    scope = tmp_path / "scope.csv"
+    scope.write_text("id,include,reason\na,yes,\nb,no,duplicate entry\nc,no,staff or portal notice\n", encoding="utf-8")
+    assert duplicates(scope) == {"b"}

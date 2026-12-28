@@ -5,7 +5,7 @@ import streamlit as st
 from fssai_rules.config import DATA, DB, LABELS
 from fssai_rules.labels import finish, next_to_label, read_rows, targets_for
 from fssai_rules.models import RELATIONS, SCOPES
-from fssai_rules.scope import latest_raw, load_catalogue
+from fssai_rules.scope import duplicates, latest_raw, load_catalogue
 from fssai_rules.store import Store
 from fssai_rules.verify import load_regulations
 
@@ -19,7 +19,8 @@ MEANING = {
 
 @st.cache_data
 def catalogue():
-    return load_catalogue(latest_raw())
+    repeats = duplicates(LABELS / "scope.csv")
+    return [o for o in load_catalogue(latest_raw()) if o.id not in repeats]
 
 
 @st.cache_data

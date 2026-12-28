@@ -66,6 +66,12 @@ def included_ids(path: Path) -> list[str]:
         return [r["id"] for r in csv.DictReader(f) if r["include"].strip().lower() == "yes"]
 
 
+def duplicates(path: Path) -> set[str]:
+    """Orders FSSAI listed twice. They must not count as separate targets."""
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return {r["id"] for r in csv.DictReader(f) if r["reason"] == "duplicate entry"}
+
+
 def latest_raw() -> Path:
     return max(p for p in (DATA / "raw").iterdir() if p.is_dir())
 

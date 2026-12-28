@@ -11,7 +11,7 @@ from rapidfuzz import fuzz
 from .config import DB, LABELS
 from .extract import parse_date
 from .models import Link, Order
-from .scope import latest_raw, load_catalogue
+from .scope import duplicates, latest_raw, load_catalogue
 from .store import Store
 
 QUOTE_MATCH = 92
@@ -154,7 +154,7 @@ def load_regulations() -> list[dict]:
 def matched_links(store: Store) -> tuple[list[Link], list[Order]]:
     """Every stored link, checked against the whole catalogue and not just the chosen orders."""
     chosen = store.orders()
-    known = {o.id for o in chosen}
+    known = {o.id for o in chosen} | duplicates(LABELS / "scope.csv")
     everything = chosen + [o for o in load_catalogue(latest_raw()) if o.id not in known]
     regulations = load_regulations()
     return [match_target(l, everything, regulations) for l in store.links()], everything
