@@ -80,3 +80,16 @@ def test_the_store_follows_the_scope_file(tmp_path):
     assert [o.id for o in chosen] == ["kept", "added"]
     assert {o.id: (o.topic, o.text) for o in store.orders()} == {"kept": ("imports", "already read"), "added": ("claims", "")}
     assert store.links() == []
+
+
+def test_a_corrected_link_reaches_an_order_already_stored(tmp_path):
+    from fssai_rules.fetch import sync
+    from fssai_rules.models import Order
+    from fssai_rules.store import Store
+
+    store = Store(tmp_path / "t.db")
+    store.save_order(Order(id="a", title="A", listed_date=None, url="broken", topic="", text="read"))
+    scope = tmp_path / "scope.csv"
+    scope.write_text("id,topic,include\na,claims,yes\n", encoding="utf-8")
+    sync(store, [Order(id="a", title="A", listed_date=None, url="good", topic="")], scope)
+    assert (store.get_order("a").url, store.get_order("a").text) == ("good", "read")

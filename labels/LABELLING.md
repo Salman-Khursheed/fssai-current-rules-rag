@@ -9,7 +9,7 @@ results for these orders first.
 | replaces | puts a new version in its place ("supersedes") | 16 July 2021 RDA direction superseding the one of 7 Jan 2020 |
 | amends | changes part of what it says | An order that swaps one line of an earlier fee table |
 | extends | gives more time, a later date, or renews a time-limited direction | 24 Feb 2023 order extending the health certificate date |
-| pauses | suspends it for now ("in abeyance") | 13 July 2023 direction on fermented milk labelling |
+| pauses | suspends it for now ("in abeyance") | 3 Oct 2025 order keeping the spices enforcement drive in abeyance |
 | clarifies | explains it without changing it | 3 Feb 2022 clarification on RDA for age groups |
 | confirms | says it still applies | 15 Oct 2025 clarification saying the April 2022 ORS direction "shall remain in effect" |
 

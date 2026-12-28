@@ -19,11 +19,18 @@ _LEAVE_OUT = (
 )
 
 
-def load_catalogue(raw: Path) -> list[Order]:
+def load_catalogue(raw: Path, fixes: Path = LABELS / "url_fixes.csv") -> list[Order]:
+    """The whole list. FSSAI's own links lose "&" from file names, so some are corrected by hand."""
     current = parse_catalogue((raw / "advisories.js").read_text(encoding="utf-8"))
     archive = parse_catalogue((raw / "archive.js").read_text(encoding="utf-8"), archive=True)
     known = {o.id for o in current}
-    return current + [o for o in archive if o.id not in known]
+    orders = current + [o for o in archive if o.id not in known]
+    if fixes.exists():
+        with fixes.open(encoding="utf-8", newline="") as f:
+            better = {row["id"]: row["url"] for row in csv.DictReader(f)}
+        for order in orders:
+            order.url = better.get(order.id, order.url)
+    return orders
 
 
 def suggest(order: Order, seen: set) -> tuple[str, str]:

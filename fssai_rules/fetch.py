@@ -63,7 +63,7 @@ def sync(store: Store, catalogue: list[Order], scope: Path) -> list[Order]:
     for listed in catalogue:
         if listed.id in chosen:
             order = store.get_order(listed.id) or listed
-            order.topic = topics[order.id]
+            order.topic, order.url = topics[order.id], listed.url
             store.save_order(order)
             orders.append(order)
     return orders

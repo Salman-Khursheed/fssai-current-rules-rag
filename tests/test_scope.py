@@ -48,3 +48,13 @@ def test_scope_file_round_trip_and_never_overwrites_hand_edits(tmp_path):
     path.write_text(path.read_text(encoding="utf-8-sig").replace(",yes,", ",no,", 1), encoding="utf-8-sig")
     write_scope(orders, path)
     assert len(included_ids(path)) == 1
+
+
+def test_a_corrected_link_replaces_the_sites_broken_one(tmp_path):
+    folder = raw(tmp_path)
+    first = load_catalogue(folder)[0]
+    fixes = tmp_path / "fixes.csv"
+    fixes.write_text(f"id,url\n{first.id},https://example.test/good.pdf\n", encoding="utf-8")
+    fixed = load_catalogue(folder, fixes)
+    assert fixed[0].id == first.id and fixed[0].url == "https://example.test/good.pdf"
+    assert [o.url for o in fixed[1:]] == [o.url for o in load_catalogue(folder)[1:]]
