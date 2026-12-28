@@ -65,14 +65,15 @@ with right:
     with st.form(f"add-{current}", clear_on_submit=True):
         relation = st.selectbox("What it does", RELATIONS, index=None, format_func=lambda r: f"{r}: {MEANING[r]}")
         orders = targets_for(order, catalogue())
-        options = [("other", "", "Another document, not in this list"), ("order", "", "An FSSAI order I can't find here")]
-        options += [("regulation", r["id"], f"Regulation: {r['name']} {r['year']}") for r in load_regulations()]
-        options += [("order", o.id, f"{o.listed_date or 'undated'} · {o.title}") for o in orders]
-        target = st.selectbox("Which document (type to search)", options, index=None, format_func=lambda o: o[2])
+        options = {"Another document, not in this list": ("other", ""), "An FSSAI order I can't find here": ("order", "")}
+        options |= {f"Regulation: {r['name']} {r['year']}": ("regulation", r["id"]) for r in load_regulations()}
+        options |= {f"{o.listed_date or 'undated'} · {o.title} · {o.id[-6:]}": ("order", o.id) for o in orders}
+        chosen = st.selectbox("Which document (type to search)", list(options), index=None)
         scope = st.radio("How much of it", SCOPES, horizontal=True)
         quote = st.text_area("The sentence that proves it")
         if st.form_submit_button("Add this link"):
-            if relation and target and quote.strip():
+            if relation and chosen and quote.strip():
+                target = options[chosen]
                 links.append(dict(relation=relation, target_type=target[0], target_id=target[1], scope=scope, quote=quote.strip()))
             else:
                 st.error("Choose what it does and which document, and give the sentence.")
