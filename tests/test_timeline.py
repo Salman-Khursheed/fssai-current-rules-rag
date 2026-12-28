@@ -61,7 +61,7 @@ def test_a_pause_can_be_extended_by_a_later_order():
 def test_expiry_and_extension():
     orders, links = pair("extends", until_date=date(2024, 12, 31))
     orders[0].valid_until = date(2023, 12, 31)
-    assert status("old", orders, [], date(2023, 12, 31)).status == "partly_changed"
+    assert status("old", orders, [], date(2023, 12, 31)).status == "no_later_change_found"
     assert status("old", orders, [], date(2024, 1, 1)).status == "expired"
     assert status("old", orders, links, date(2024, 1, 1)).status == "partly_changed"
     assert status("old", orders, links, date(2025, 1, 1)).status == "expired"
