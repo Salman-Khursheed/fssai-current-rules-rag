@@ -2,24 +2,31 @@
  {
   "question": "Can I use the word ORS in the brand name of my fruit drink if I print a warning?",
   "answered": true,
-  "answer": "No. A warning does not make it allowed. You cannot use \"ORS\" in a fruit drink's brand name, trademark or product name, even with a prefix or suffix. FSSAI says this is misleading and misbranding, punishable under Sections 52 and 53 of the FSS Act, 2006. Businesses were directed to remove the word from their products [2025-10-15-159b0f].\n\nYou may remember that ORS was allowed with the warning \"The product is NOT an ORS formula as recommended by WHO.\" The orders of 14 July 2022 and 2 February 2024 that permitted this were withdrawn with immediate effect on 14 October 2025 [2025-10-14-2e9159] [2025-10-15-159b0f].\n\nThe April 2022 direction on misleading advertising of ORS substitute products was expressly kept in effect, though its text is not shown here [2025-10-15-159b0f]. I found no later change to the October 2025 position in the orders shown.",
+  "answer": "No. A warning does not make it allowed. You cannot use \"ORS\" in your fruit drink's brand or product name, even as part of a trademark or with a prefix or suffix. FSSAI says this misleads consumers, makes the product misbranded and is punishable under the FSS Act [2025-10-15-159b0f]. You are directed to remove the word from your products and comply with the labelling and advertising rules [2025-10-15-159b0f].\n\nYou may remember that FSSAI once allowed such trademarked names with a \"NOT an ORS formula as recommended by WHO\" warning, under its July 2022 and February 2024 orders. Both were withdrawn with immediate effect on 14 October 2025 [2025-10-14-2e9159] [2025-10-15-159b0f].\n\nThe April 2022 direction against using \"ORS\" or similar terms on labels or in advertisements remains in effect [2022-04-11-11dc94] [2025-10-15-159b0f]. I found no later change to this position in the orders shown.",
   "as_of": "2026-12-27",
   "orders": [
    {
     "id": "2022-04-11-11dc94",
     "title": "Direction under Section 16 (5) dated 08th April 2022 regarding misleading advertisement and marketing of ORS substitute Products",
-    "date": "2022-04-11",
+    "date": "2022-04-08",
     "url": "https://www.fssai.gov.in/docs/food-law/advisory/6253ddfde2161Direction_advertisement_ORS_11_04_2022.pdf",
-    "listing_date_only": true,
-    "status": "no_later_change_found",
-    "reasons": []
+    "listing_date_only": false,
+    "status": "partly_changed",
+    "reasons": [
+     {
+      "relation": "amends",
+      "quote": "In view of above, and considering that the FB()s have valid trademarks granted under the Trade Marks Act, 1999, it has been decided to allow those FBOs with valid trademarks to manufacture such products under their respective Trademarked names till the decision of the CGPDTM is received.",
+      "url": "https://www.fssai.gov.in/docs/food-law/advisory/62d533f8adb0fOrder_ORS_Name_18_07_2022.pdf",
+      "date": "2022-07-14"
+     }
+    ]
    },
    {
     "id": "2022-07-18-77fd64",
     "title": "Order dated 14th July 2022 regarding usage of the term \"ORS\" along with brand names",
-    "date": "2022-07-18",
+    "date": "2022-07-14",
     "url": "https://www.fssai.gov.in/docs/food-law/advisory/62d533f8adb0fOrder_ORS_Name_18_07_2022.pdf",
-    "listing_date_only": true,
+    "listing_date_only": false,
     "status": "withdrawn_or_replaced",
     "reasons": [
      {
@@ -39,9 +46,9 @@
    {
     "id": "2024-02-05-64ccd9",
     "title": "Order dated 02nd February 2024 w.r.t Usage of the term “ORS” along with brand names",
-    "date": "2024-02-05",
+    "date": "2024-02-02",
     "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/65c0d35e786e4Order%20dated%2002nd%20Feb%202024_Use%20of%20term%20ORS.pdf",
-    "listing_date_only": true,
+    "listing_date_only": false,
     "status": "withdrawn_or_replaced",
     "reasons": [
      {
@@ -79,26 +86,261 @@
   ]
  },
  {
-  "question": "क्या मैं अपने जूस के ब्रांड नाम में ORS शब्द इस्तेमाल कर सकता हूँ?",
+  "question": "My home snack business sells about Rs 40 lakh a year. Do I need a registration or a licence?",
   "answered": true,
-  "answer": "नहीं। आप अपने जूस के ब्रांड नाम में \"ORS\" इस्तेमाल नहीं कर सकते, चाहे उसके आगे या पीछे कोई शब्द जुड़ा हो या वह ट्रेडमार्क का हिस्सा हो। FSSAI ने फल-आधारित और ready-to-drink पेयों पर भी इसे भ्रामक और कानून का उल्लंघन माना है, और सभी खाद्य कारोबारियों को यह शब्द हटाने का निर्देश दिया है। [2025-10-15-159b0f]\n\nपहले 2022 और 2024 के आदेश \"The product is NOT an ORS formula as recommended by WHO\" चेतावनी के साथ ट्रेडमार्क में इसकी अनुमति देते थे। वह अनुमति अब खत्म है; चेतावनी लिखने से भी छूट नहीं मिलेगी। ये आदेश 14.10.2025 को वापस ले लिए गए। [2025-10-14-2e9159] [2025-10-15-159b0f]\n\nORS विकल्प उत्पादों के भ्रामक विज्ञापन पर 08.04.2022 का निर्देश भी लागू रहने की बात कही गई थी [2025-10-15-159b0f]। दिखाए गए आदेशों में इसके बाद कोई बदलाव नहीं मिला।",
+  "answer": "You need a **registration**, not a licence. From 1 April 2026, businesses with turnover up to Rs 1.5 crore register. A State licence applies above that, up to Rs 50 crore [2026-03-13-e82bee]. Your Rs 40 lakh is well within the registration limit.\n\nThe old Rs 12 lakh limit no longer applies. The order of 13 March 2026 superseded earlier turnover limits and criteria [2026-03-13-e82bee], including those in the 2012 table [2012-02-05-81a955].\n\n- **New applicants:** the new limit applies to applications made on or after 1 April 2026 [2026-03-27-d2ace7].\n- **If you already hold a licence:** FSSAI said time would be given to move to the new categories through FoSCoS, its online portal [2026-03-27-d2ace7]. I found no later order setting a deadline.\n- **Renewal:** registrations now stay valid without renewal unless suspended, cancelled or surrendered [2026-03-27-d2ace7].\n\nThis assumes ordinary snacks. Fish products have separate category rules.",
   "as_of": "2026-12-27",
   "orders": [
    {
-    "id": "2022-04-11-11dc94",
-    "title": "Direction under Section 16 (5) dated 08th April 2022 regarding misleading advertisement and marketing of ORS substitute Products",
-    "date": "2022-04-11",
-    "url": "https://www.fssai.gov.in/docs/food-law/advisory/6253ddfde2161Direction_advertisement_ORS_11_04_2022.pdf",
+    "id": "2012-02-05-81a955",
+    "title": "Issue of State/ Central Licensing – Clarification on jurisdiction",
+    "date": "2012-02-05",
+    "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/5a9687d028f0130.pdf",
+    "listing_date_only": false,
+    "status": "partly_changed",
+    "reasons": [
+     {
+      "relation": "amends",
+      "quote": "This supersedes all other earlier orders and regulations with respect to turnover thresholds or criteria",
+      "url": "https://www.fssai.gov.in/docs/food-law/advisory/69b4054bb6cd6Order%20dated%2013thMarch2026_Revised%20Turnover%20threshold.pdf",
+      "date": "2026-03-13"
+     }
+    ]
+   },
+   {
+    "id": "2026-03-13-e82bee",
+    "title": "Implementation of revised turnover threshold for food businesses under Food Safety and Standards (Licensing and Registration of Food Businesses) Regulations, 2011",
+    "date": "2026-03-13",
+    "url": "https://www.fssai.gov.in/docs/food-law/advisory/69b4054bb6cd6Order%20dated%2013thMarch2026_Revised%20Turnover%20threshold.pdf",
+    "listing_date_only": false,
+    "status": "no_later_change_found",
+    "reasons": []
+   },
+   {
+    "id": "2026-03-27-d2ace7",
+    "title": "FAQs on Food Safety and Standards (Licensing and Registration of Food Businesses) Amendment Regulations, 2026",
+    "date": "2026-03-27",
+    "url": "https://www.fssai.gov.in/docs/food-law/advisory/69c6a23234827order_27032026.pdf",
+    "listing_date_only": true,
+    "status": "no_later_change_found",
+    "reasons": []
+   }
+  ]
+ },
+ {
+  "question": "I want to renew my FSSAI licence online. Can I choose five years or only one?",
+  "answered": true,
+  "answer": "Neither: you no longer need to renew. Under the 2026 amendment to the Licensing and Registration Regulations, licences and registrations have perpetual validity. They stay valid unless suspended, cancelled or surrendered. You must still meet hygiene, safety and other legal requirements. [2026-03-27-d2ace7] [2026-03-13-e82bee]\n\nThe older choice of 1 to 5 years, for new applications and renewals [2023-11-09-991f2e], no longer applies to renewal because of this change, explained in FSSAI's FAQs of 27 March 2026. The earlier one-year limit on licence renewal [2023-01-12-a2c3b3] had already been withdrawn in November 2023. [2023-11-09-991f2e]\n\nI found no later change to the perpetual validity rule in the orders shown.\n\nIf your licence has already expired, check with your licensing authority. These orders do not clearly say whether perpetual validity covers it.",
+  "as_of": "2026-12-27",
+  "orders": [
+   {
+    "id": "2023-01-12-a2c3b3",
+    "title": "Ease of Doing Business: Instant Renewal of License/Registration",
+    "date": "2023-01-12",
+    "url": "https://www.fssai.gov.in/docs/food-law/advisory/63bfa4c0d8679FSSAI%20Order%20dated%2011-01-2023.pdf",
+    "listing_date_only": true,
+    "status": "partly_changed",
+    "reasons": [
+     {
+      "relation": "withdraws",
+      "quote": "In partial modification of the FSSAI order of even number dated 1 lth January, 2023 (copy enclosed), with the approval of the Food Authority, the para 2(a) ii) and 2 (b) of the aforesaid order related to validity has been withdrawn herewith.",
+      "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/654cca7d1465fFSSAI%20Order_Revising%20the%20option%20for%20selecting%20the%20validity%20period.pdf",
+      "date": "2023-11-09"
+     },
+     {
+      "relation": "amends",
+      "quote": "FBOs are not required to renew their Licenses/ Registrations.",
+      "url": "https://www.fssai.gov.in/docs/food-law/advisory/69c6a23234827order_27032026.pdf",
+      "date": "2026-03-27"
+     }
+    ]
+   },
+   {
+    "id": "2023-11-09-991f2e",
+    "title": "Revising the option for selecting the validity period during application for FSSAI License/registration",
+    "date": "2023-11-09",
+    "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/654cca7d1465fFSSAI%20Order_Revising%20the%20option%20for%20selecting%20the%20validity%20period.pdf",
+    "listing_date_only": true,
+    "status": "partly_changed",
+    "reasons": [
+     {
+      "relation": "amends",
+      "quote": "FBOs are not required to renew their Licenses/ Registrations.",
+      "url": "https://www.fssai.gov.in/docs/food-law/advisory/69c6a23234827order_27032026.pdf",
+      "date": "2026-03-27"
+     }
+    ]
+   },
+   {
+    "id": "2026-03-13-e82bee",
+    "title": "Implementation of revised turnover threshold for food businesses under Food Safety and Standards (Licensing and Registration of Food Businesses) Regulations, 2011",
+    "date": "2026-03-13",
+    "url": "https://www.fssai.gov.in/docs/food-law/advisory/69b4054bb6cd6Order%20dated%2013thMarch2026_Revised%20Turnover%20threshold.pdf",
+    "listing_date_only": false,
+    "status": "no_later_change_found",
+    "reasons": []
+   },
+   {
+    "id": "2026-03-27-d2ace7",
+    "title": "FAQs on Food Safety and Standards (Licensing and Registration of Food Businesses) Amendment Regulations, 2026",
+    "date": "2026-03-27",
+    "url": "https://www.fssai.gov.in/docs/food-law/advisory/69c6a23234827order_27032026.pdf",
+    "listing_date_only": true,
+    "status": "no_later_change_found",
+    "reasons": []
+   }
+  ]
+ },
+ {
+  "question": "I run a mithai shop. Do I have to put a best-before date on the trays of loose sweets?",
+  "answered": true,
+  "answer": "No. A best-before date on trays or containers of loose, non-packaged sweets is not mandatory. You may show it voluntarily if you wish. [2023-11-08-d4900b]\n\nYou may remember that it became compulsory from 1 October 2020 under the order of 25 September 2020. [2020-09-25-211d3c] FSSAI's order dated 8 November 2023 withdrew that direction \"till further decision\". [2023-11-08-d4900b] I found no later decision bringing it back in the orders shown.\n\nThis answer covers loose sweets only, not pre-packed ones.",
+  "as_of": "2026-12-27",
+  "orders": [
+   {
+    "id": "2020-02-24-c8b720",
+    "title": "Order dated 24th Febrauary 2020 related to Direction regarding display of \"Date of Manufacturing\" and Best Before Date\" in case of sweets",
+    "date": "2020-02-24",
+    "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/5e53d8889957fOrder_Direction_Manufacturing_Date_BestBefore_24_02_2020.pdf",
+    "listing_date_only": false,
+    "status": "uncertain",
+    "reasons": [
+     {
+      "relation": "replaces",
+      "quote": "In suppression of the previous order dated 24.02.2020 issued on the subject cited above, in the public interest and to ensure food safety, it has been decided that in case of non-packaged/loose sweets, the container/ tray holding sweets at the outlet for sale should display the \"Best Before Date\" of the product mandatorily with effect from ISt October, 2020.",
+      "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/5f7c1a3011fefOrder_Direction_Date_Sweets_25_09_2020.pdf",
+      "date": "2020-09-25"
+     }
+    ]
+   },
+   {
+    "id": "2020-05-22-072745",
+    "title": "Order dated 21st May 2020 related to Direction regarding display of \"Date of Manufacturing\" and Best Before Date\" in case of sweets",
+    "date": "2020-05-21",
+    "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/5ec76f8ac4e75Order_Display_Manufacture_Best_Before_Date_22_05_2020.pdf",
+    "listing_date_only": false,
+    "status": "partly_changed",
+    "reasons": [
+     {
+      "relation": "extends",
+      "quote": "In view of disruption and lockdown due to Covid 19 pandemic and representations received from sweets associations and stakeholders, it has been decided to give a final extension to the date of enforcement for display of \"Date of Manufacturing' and \"Best before Date\" of non-packaged/loose sweets on their container/tray at the outlet for sale from IS i August, 2()20 to October. 2020.",
+      "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/5f1ab35b4dfe4Order_Date_Sweets_24_07_2020.pdf",
+      "date": "2020-07-24"
+     },
+     {
+      "relation": "extends",
+      "quote": "In view of disruption and lockdown due to Covid 19 pandemic and representations received from sweets associations and stakeholders, it has been decided to give a final extension to the date of enforcement for display of \"Date of Manufacturing' and \"Best before Date\" of non-packaged/loose sweets on their container/tray at the outlet for sale from IS i August, 2()20 to October. 2020.",
+      "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/5f1ab35b4dfe4Order_Date_Sweets_24_07_2020.pdf",
+      "date": "2020-07-24"
+     }
+    ]
+   },
+   {
+    "id": "2020-07-24-086bdb",
+    "title": "Order dated 24th July 2020 related to Directions regarding display of \"Date of Manufacturing\" and \"Best before Date\" in case of sweets",
+    "date": "2020-07-24",
+    "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/5f1ab35b4dfe4Order_Date_Sweets_24_07_2020.pdf",
     "listing_date_only": true,
     "status": "no_later_change_found",
     "reasons": []
    },
    {
+    "id": "2020-09-25-211d3c",
+    "title": "Order dated 25th September 2020 related to Directions regarding display of \"Date of Manufacturing\" and \"Best Before Date\" in case of sweets",
+    "date": "2020-09-25",
+    "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/5f7c1a3011fefOrder_Direction_Date_Sweets_25_09_2020.pdf",
+    "listing_date_only": false,
+    "status": "withdrawn_or_replaced",
+    "reasons": [
+     {
+      "relation": "withdraws",
+      "quote": "In view of the above, the aforesaid directions dated 25.09.2020 issued under Section- 3. 16(5) stands hereby withdrawn till further decision by the FSSAI in the matter.",
+      "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/654b5a8a34050Letter%20for%20best%20before%20date%20in%20case%20of%20sweets.pdf",
+      "date": "2023-11-08"
+     }
+    ]
+   },
+   {
+    "id": "2020-10-01-1ba888",
+    "title": "Letter dated 30th September 2020 related to Direction regarding display of \"Date of Manufacturing\" and \"Best Before Date\" in case of Sweets",
+    "date": "2020-09-30",
+    "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/5f757c14e5f11Letter_Display_Date_Sweets_01_10_2020.pdf",
+    "listing_date_only": false,
+    "status": "no_later_change_found",
+    "reasons": []
+   },
+   {
+    "id": "2023-11-08-d4900b",
+    "title": "Directions regarding display of “Best Before date” in case of non-packaged/loose sweets",
+    "date": "2023-11-08",
+    "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/654b5a8a34050Letter%20for%20best%20before%20date%20in%20case%20of%20sweets.pdf",
+    "listing_date_only": true,
+    "status": "no_later_change_found",
+    "reasons": []
+   }
+  ]
+ },
+ {
+  "question": "I sell ghee online and the label says \"A2\". Has FSSAI told me to take that off?",
+  "answered": true,
+  "answer": "No current instruction to remove \"A2\" appears in the orders shown.\n\nFSSAI did say so once. On 21 August 2024 it called A2 claims on milk fat products such as ghee misleading. It told businesses to remove them and e-commerce businesses to take them off their websites, allowing six months to use up pre-printed labels. [2024-08-22-3794f2]\n\nThat advisory was withdrawn on 26 August 2024 \"for further consultation and engagement with the stakeholders\". So its removal instruction and six-month deadline no longer apply. [2024-08-26-744e84]\n\nI found no later change to that withdrawal among these orders. The withdrawal does not say that A2 claims are approved or accurate; it only withdraws the advisory. [2024-08-26-744e84]",
+  "as_of": "2026-12-27",
+  "orders": [
+   {
+    "id": "2024-08-22-3794f2",
+    "title": "Clarification regarding Selling/ Marketing of Milk & Milk products such as Ghee, Milk etc in the name of A1 & A2",
+    "date": "2024-08-21",
+    "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/66c6d771eac97Advisory%20A1%20&%20A2%20Milk%20&%20Milk%20products.pdf",
+    "listing_date_only": false,
+    "status": "withdrawn_or_replaced",
+    "reasons": [
+     {
+      "relation": "withdraws",
+      "quote": "This is to inform that the advisory dt 21.08.2024 issued with respect to the subject cited, stands withdrawn for further consultation and engagement with the stakeholders.",
+      "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/66cc48ad66e44New%20Doc%2008-26-2024.pdf",
+      "date": "2024-08-26"
+     }
+    ]
+   },
+   {
+    "id": "2024-08-26-744e84",
+    "title": "Clarification regarding Selling/ Marketing of Milk & Milk products such as Ghee, Milk etc in the name of A1 & A2",
+    "date": "2024-08-26",
+    "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/66cc48ad66e44New%20Doc%2008-26-2024.pdf",
+    "listing_date_only": false,
+    "status": "no_later_change_found",
+    "reasons": []
+   }
+  ]
+ },
+ {
+  "question": "क्या मैं अपने जूस के ब्रांड नाम में ORS शब्द इस्तेमाल कर सकता हूँ?",
+  "answered": true,
+  "answer": "नहीं। आप अपने जूस के ब्रांड या उत्पाद नाम में \"ORS\" इस्तेमाल नहीं कर सकते। यह रोक तब भी है जब उसके आगे-पीछे कोई और शब्द जुड़ा हो, वह ट्रेडमार्क का हिस्सा हो, या साथ में चेतावनी लिखी हो। FSSAI के अनुसार ऐसा उत्पाद भ्रामक और \"misbranded\" है, जिस पर धारा 52 और 53 के तहत दंड हो सकता है [2025-10-15-159b0f]।\n\nपहले ट्रेडमार्क वालों को कुछ शर्तों पर छूट थी (14 जुलाई 2022 और 2 फरवरी 2024 के आदेश)। 14 अक्टूबर 2025 को दोनों छूटें तुरंत प्रभाव से वापस ले ली गईं [2025-10-14-2e9159] [2025-10-15-159b0f]।\n\n8 अप्रैल 2022 का निर्देश, जो लेबल और विज्ञापन में \"ORS\" या उससे मिलते-जुलते शब्दों पर रोक लगाता है, लागू रहेगा [2022-04-11-11dc94] [2025-10-15-159b0f]। दिखाए गए आदेशों में इसके बाद कोई बदलाव नहीं मिला।",
+  "as_of": "2026-12-27",
+  "orders": [
+   {
+    "id": "2022-04-11-11dc94",
+    "title": "Direction under Section 16 (5) dated 08th April 2022 regarding misleading advertisement and marketing of ORS substitute Products",
+    "date": "2022-04-08",
+    "url": "https://www.fssai.gov.in/docs/food-law/advisory/6253ddfde2161Direction_advertisement_ORS_11_04_2022.pdf",
+    "listing_date_only": false,
+    "status": "partly_changed",
+    "reasons": [
+     {
+      "relation": "amends",
+      "quote": "In view of above, and considering that the FB()s have valid trademarks granted under the Trade Marks Act, 1999, it has been decided to allow those FBOs with valid trademarks to manufacture such products under their respective Trademarked names till the decision of the CGPDTM is received.",
+      "url": "https://www.fssai.gov.in/docs/food-law/advisory/62d533f8adb0fOrder_ORS_Name_18_07_2022.pdf",
+      "date": "2022-07-14"
+     }
+    ]
+   },
+   {
     "id": "2022-07-18-77fd64",
     "title": "Order dated 14th July 2022 regarding usage of the term \"ORS\" along with brand names",
-    "date": "2022-07-18",
+    "date": "2022-07-14",
     "url": "https://www.fssai.gov.in/docs/food-law/advisory/62d533f8adb0fOrder_ORS_Name_18_07_2022.pdf",
-    "listing_date_only": true,
+    "listing_date_only": false,
     "status": "withdrawn_or_replaced",
     "reasons": [
      {
@@ -118,9 +360,9 @@
    {
     "id": "2024-02-05-64ccd9",
     "title": "Order dated 02nd February 2024 w.r.t Usage of the term “ORS” along with brand names",
-    "date": "2024-02-05",
+    "date": "2024-02-02",
     "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/65c0d35e786e4Order%20dated%2002nd%20Feb%202024_Use%20of%20term%20ORS.pdf",
-    "listing_date_only": true,
+    "listing_date_only": false,
     "status": "withdrawn_or_replaced",
     "reasons": [
      {
@@ -160,24 +402,31 @@
  {
   "question": "నా పండ్ల రసం బ్రాండ్ పేరులో ORS అనే పదం వాడవచ్చా?",
   "answered": true,
-  "answer": "**లేదు, వాడకూడదు.** మీ పండ్ల రసం బ్రాండ్ పేరు, ట్రేడ్‌మార్క్ లేదా ఉత్పత్తి పేరులో \"ORS\" ఉండకూడదు. ముందు లేదా వెనుక ఇతర పదాలు చేర్చినా ఇది ఉల్లంఘనే. అలాంటి ఉత్పత్తి మిస్‌బ్రాండెడ్, తప్పుదారి పట్టించేదిగా పరిగణించబడి, సెక్షన్లు 52, 53 కింద శిక్షార్హం. ఆహార వ్యాపారులు తమ ఉత్పత్తుల నుంచి ఈ పదాన్ని తొలగించాలి. [2025-10-15-159b0f]\n\n\"The product is NOT an ORS formula as recommended by WHO\" అనే హెచ్చరికతో వాడేందుకు అనుమతించిన 2022, 2024 ఆదేశాలు 14 అక్టోబర్ 2025న ఉపసంహరించబడ్డాయి. [2025-10-14-2e9159] [2025-10-15-159b0f]\n\nORS ప్రత్యామ్నాయాల తప్పుదారి పట్టించే ప్రకటనలు, మార్కెటింగ్‌పై 8 ఏప్రిల్ 2022 నాటి ఆదేశం అమల్లో కొనసాగుతుందని 2025 స్పష్టీకరణ పేర్కొంది. [2025-10-15-159b0f] [2022-04-11-11dc94]\n\nచూపిన ఆదేశాల్లో, ఈ నిషేధాన్ని తర్వాత మార్చినట్లు ఏదీ కనబడలేదు.",
+  "answer": "**వాడకూడదు.** మీ పండ్ల రసం పేరులో \"ORS\" అనే పదం ఒంటరిగా గానీ, ముందు లేదా వెనుక ఇతర పదాలతో గానీ, ట్రేడ్‌మార్క్‌లో భాగంగా గానీ ఉండకూడదు. దాన్ని తొలగించాలని FSSAI ఆదేశించింది. [2025-10-15-159b0f]\n\nఅలా వాడితే ఉత్పత్తిని తప్పుదారి పట్టించేదిగా, \"misbranded\"గా పరిగణిస్తారు. FSS చట్టంలోని సెక్షన్లు 52, 53 కింద శిక్ష పడవచ్చు. [2025-10-15-159b0f]\n\nORSను పోలిన పదాలు వాడటం, లేబుల్ లేదా ప్రకటనలో ఉత్పత్తిని ORSగా చూపడం కూడా నిషేధమే. [2022-04-11-11dc94]\n\n**పాత అనుమతులు ఇప్పుడు లేవు:** ట్రేడ్‌మార్క్ ఉన్నవారు \"ఇది WHO సిఫార్సు చేసిన ORS కాదు\" అనే హెచ్చరికతో వాడవచ్చని 14-07-2022, 02-02-2024 ఆదేశాలు చెప్పాయి. వాటిని 14-10-2025 ఆదేశాలు తక్షణమే ఉపసంహరించాయి. కాబట్టి ఆ హెచ్చరిక ముద్రించినా సరిపోదు. [2025-10-14-2e9159] [2025-10-15-159b0f]\n\nచూపిన ఆదేశాల్లో దీని తర్వాత ఎలాంటి మార్పు కనిపించలేదు.",
   "as_of": "2026-12-27",
   "orders": [
    {
     "id": "2022-04-11-11dc94",
     "title": "Direction under Section 16 (5) dated 08th April 2022 regarding misleading advertisement and marketing of ORS substitute Products",
-    "date": "2022-04-11",
+    "date": "2022-04-08",
     "url": "https://www.fssai.gov.in/docs/food-law/advisory/6253ddfde2161Direction_advertisement_ORS_11_04_2022.pdf",
-    "listing_date_only": true,
-    "status": "no_later_change_found",
-    "reasons": []
+    "listing_date_only": false,
+    "status": "partly_changed",
+    "reasons": [
+     {
+      "relation": "amends",
+      "quote": "In view of above, and considering that the FB()s have valid trademarks granted under the Trade Marks Act, 1999, it has been decided to allow those FBOs with valid trademarks to manufacture such products under their respective Trademarked names till the decision of the CGPDTM is received.",
+      "url": "https://www.fssai.gov.in/docs/food-law/advisory/62d533f8adb0fOrder_ORS_Name_18_07_2022.pdf",
+      "date": "2022-07-14"
+     }
+    ]
    },
    {
     "id": "2022-07-18-77fd64",
     "title": "Order dated 14th July 2022 regarding usage of the term \"ORS\" along with brand names",
-    "date": "2022-07-18",
+    "date": "2022-07-14",
     "url": "https://www.fssai.gov.in/docs/food-law/advisory/62d533f8adb0fOrder_ORS_Name_18_07_2022.pdf",
-    "listing_date_only": true,
+    "listing_date_only": false,
     "status": "withdrawn_or_replaced",
     "reasons": [
      {
@@ -197,9 +446,9 @@
    {
     "id": "2024-02-05-64ccd9",
     "title": "Order dated 02nd February 2024 w.r.t Usage of the term “ORS” along with brand names",
-    "date": "2024-02-05",
+    "date": "2024-02-02",
     "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/65c0d35e786e4Order%20dated%2002nd%20Feb%202024_Use%20of%20term%20ORS.pdf",
-    "listing_date_only": true,
+    "listing_date_only": false,
     "status": "withdrawn_or_replaced",
     "reasons": [
      {
@@ -239,7 +488,7 @@
  {
   "question": "Who won the cricket match?",
   "answered": false,
-  "answer": "The FSSAI orders shown do not cover any cricket match, so I can't say who won. They deal with food matters such as import health certificates and licensing rules. I can answer questions about FSSAI orders for food businesses.",
+  "answer": "The orders shown don't say anything about a cricket match, so I can't tell you who won. They cover FSSAI matters such as food import rules, groundwater NOCs for licences and the Ayurveda Aahara business category. To get the result, please check a sports news source.",
   "as_of": "2026-12-27",
   "orders": []
  }
