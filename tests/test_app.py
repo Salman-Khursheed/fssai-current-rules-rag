@@ -48,4 +48,5 @@ def test_links_already_encoded_are_not_encoded_again(page):
 
 
 def test_a_listing_date_is_not_shown_as_the_orders_own_date(page):
-    assert "Listed 18 Jul 2022" in everything(page)
+    page.selectbox[0].select(next(q for q in page.selectbox[0].options if "renew" in q)).run()
+    assert "Listed 09 Nov 2023" in everything(page) and "Listed 13 Mar 2026" not in everything(page)

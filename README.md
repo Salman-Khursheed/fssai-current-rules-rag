@@ -88,6 +88,8 @@ Check the published scores from the saved grades, or run the tests:
 
 To rebuild everything you need Windows (for OCR) and [Claude Code](https://claude.com/claude-code), signed in. The model runs use your own plan's limits, and a stopped run carries on where it left off.
 
+First save FSSAI's own order lists. Open its [advisories](https://www.fssai.gov.in/food-law/advisories) and [archive](https://www.fssai.gov.in/food-law/advisories-archive) pages, find the scripts named `Advisories-<code>.js` and `AdvisoryArchive-<code>.js` in the browser's network tab, and save them as `data/raw/<date>/advisories.js` and `data/raw/<date>/archive.js`.
+
 ```powershell
 .venv\Scripts\python -m fssai_rules.fetch
 .venv\Scripts\python -m fssai_rules.read_text
@@ -100,7 +102,7 @@ To rebuild everything you need Windows (for OCR) and [Claude Code](https://claud
 
 For live questions on the page, set `GROQ_API_KEY` after building the database.
 
-FSSAI's PDFs and their text are not in this repository, because its website asks for permission before material is reproduced. The page links to the originals and quotes only the sentence that changed a rule.
+FSSAI's PDFs and their text are not in this repository, because its website asks for permission before material is reproduced. The page links to the originals and quotes only the sentences that changed a rule.
 
 ## Built with
 

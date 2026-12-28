@@ -23,7 +23,7 @@ def collect_answers(questions: pd.DataFrame, ask_one, path: Path) -> pd.DataFram
             result = ask_one(system, q.question)
             rows.append(dict(question_id=q.id, system=system, answer=result.answer, citations=" ".join(result.citations)))
             path.parent.mkdir(parents=True, exist_ok=True)
-            pd.DataFrame(rows).to_csv(path, index=False)
+            pd.DataFrame(rows).to_csv(path, index=False, lineterminator="\n")
     return pd.DataFrame(rows)
 
 
@@ -129,11 +129,11 @@ def main() -> None:
         if sheet.exists():
             raise SystemExit(f"{sheet} already exists and may hold grades")
         blank, secret = make_blind_sheet(pd.read_csv(answers, keep_default_na=False), questions, seed=2027)
-        blank.to_csv(sheet, index=False, encoding="utf-8-sig")
-        secret.to_csv(key, index=False)
+        blank.to_csv(sheet, index=False, encoding="utf-8-sig", lineterminator="\n")
+        secret.to_csv(key, index=False, lineterminator="\n")
     else:
         table = summarise(pd.read_csv(sheet, keep_default_na=False), pd.read_csv(key), questions)
-        table.to_csv(RESULTS / f"{options.split}_summary.csv", index=False)
+        table.to_csv(RESULTS / f"{options.split}_summary.csv", index=False, lineterminator="\n")
         print(table.to_string(index=False))
 
 
