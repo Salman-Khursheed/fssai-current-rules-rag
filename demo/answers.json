@@ -81,7 +81,7 @@
  {
   "question": "My home snack business sells about Rs 40 lakh a year. Do I need a registration or a licence?",
   "answered": true,
-  "answer": "You need a **registration**, not a licence. From 1 April 2026, businesses with turnover up to Rs 1.5 crore register. A State licence applies above that, up to Rs 50 crore [2026-03-13-e82bee]. Your Rs 40 lakh is well within the registration limit.\n\nThe old Rs 12 lakh limit no longer applies. The order of 13 March 2026 superseded earlier turnover limits and criteria [2026-03-13-e82bee], including those in the 2012 table [2012-02-05-81a955].\n\n- **New applicants:** the new limit applies to applications made on or after 1 April 2026 [2026-03-27-d2ace7].\n- **If you already hold a licence:** FSSAI said time would be given to move to the new categories through FoSCoS, its online portal [2026-03-27-d2ace7]. I found no later order setting a deadline.\n- **Renewal:** registrations now stay valid without renewal unless suspended, cancelled or surrendered [2026-03-27-d2ace7].\n\nThis assumes ordinary snacks. Fish products have separate category rules.",
+  "answer": "You need a **registration**, not a licence. Turnover up to Rs 1.5 crore falls under registration, and Rs 40 lakh is well within that. This took effect on 1 April 2026 [2026-03-13-e82bee].\n\nYou may remember that businesses above Rs 12 lakh needed a State licence [2012-02-05-81a955]. That threshold was ended by the order of 13 March 2026 [2026-03-13-e82bee].\n\n- **New applicants:** the new limit applies if you apply on or after 1 April 2026 [2026-03-27-d2ace7].\n- **If you already hold a licence:** FSSAI said existing businesses will be given time to move to the new categories through FoSCoS, its online portal [2026-03-27-d2ace7].\n- **Validity:** registration needs no renewal. It stays valid unless suspended, cancelled or surrendered. You must still meet hygiene and safety requirements [2026-03-27-d2ace7].\n\nNo later change to this limit was found in the orders shown.",
   "as_of": "2026-12-27",
   "orders": [
    {
@@ -123,7 +123,7 @@
  {
   "question": "I want to renew my FSSAI licence online. Can I choose five years or only one?",
   "answered": true,
-  "answer": "Neither: you no longer need to renew. Under the 2026 amendment to the Licensing and Registration Regulations, licences and registrations have perpetual validity. They stay valid unless suspended, cancelled or surrendered. You must still meet hygiene, safety and other legal requirements. [2026-03-27-d2ace7] [2026-03-13-e82bee]\n\nThe older choice of 1 to 5 years, for new applications and renewals [2023-11-09-991f2e], no longer applies to renewal because of this change, explained in FSSAI's FAQs of 27 March 2026. The earlier one-year limit on licence renewal [2023-01-12-a2c3b3] had already been withdrawn in November 2023. [2023-11-09-991f2e]\n\nI found no later change to the perpetual validity rule in the orders shown.\n\nIf your licence has already expired, check with your licensing authority. These orders do not clearly say whether perpetual validity covers it.",
+  "answer": "Neither: you no longer need to choose a period or renew. FSSAI licences now have perpetual validity. They stay valid unless suspended, cancelled or surrendered, though you must still meet hygiene, safety and other legal requirements [2026-03-27-d2ace7]. I found no later change to this.\n\nThe older choice of 1 to 5 years for new and renewal applications [2023-11-09-991f2e] no longer applies. Nor does the earlier one-year limit on licence renewal [2023-01-12-a2c3b3], which the November 2023 order had already withdrawn. The change to perpetual validity came through the 2026 Amendment Regulations, notified on 10 March 2026 and explained in FSSAI's FAQs of 27 March 2026 [2026-03-27-d2ace7].\n\nIf your licence has already expired, or was due to expire before this change took effect, the orders shown don't say how it is treated. Check its status on FoSCoS or with your licensing authority.",
   "as_of": "2026-12-27",
   "orders": [
    {
@@ -165,15 +165,6 @@
     ]
    },
    {
-    "id": "2026-03-13-e82bee",
-    "title": "Implementation of revised turnover threshold for food businesses under Food Safety and Standards (Licensing and Registration of Food Businesses) Regulations, 2011",
-    "date": "2026-03-13",
-    "url": "https://www.fssai.gov.in/docs/food-law/advisory/69b4054bb6cd6Order%20dated%2013thMarch2026_Revised%20Turnover%20threshold.pdf",
-    "listing_date_only": false,
-    "status": "no_later_change_found",
-    "reasons": []
-   },
-   {
     "id": "2026-03-27-d2ace7",
     "title": "FAQs on Food Safety and Standards (Licensing and Registration of Food Businesses) Amendment Regulations, 2026",
     "date": "2026-03-27",
@@ -187,7 +178,7 @@
  {
   "question": "I run a mithai shop. Do I have to put a best-before date on the trays of loose sweets?",
   "answered": true,
-  "answer": "No. A best-before date on trays or containers of loose, non-packaged sweets is not mandatory. You may show it voluntarily if you wish. [2023-11-08-d4900b]\n\nYou may remember that it became compulsory from 1 October 2020 under the order of 25 September 2020. [2020-09-25-211d3c] FSSAI's order dated 8 November 2023 withdrew that direction \"till further decision\". [2023-11-08-d4900b] I found no later decision bringing it back in the orders shown.\n\nThis answer covers loose sweets only, not pre-packed ones.",
+  "answer": "No. Under the orders shown, you do not have to put a best-before date on trays or containers of loose sweets. You may do so voluntarily. [2023-11-08-d4900b]\n\nYou may remember it being compulsory from 1 October 2020 [2020-09-25-211d3c]. FSSAI withdrew that direction in its November 2023 order, \"till further decision\", pending review by its Scientific Panel on date marking for loose food. [2023-11-08-d4900b]\n\nNo later change was found in the orders shown.\n\nThis answer covers only loose, non-packaged sweets, not pre-packed ones.",
   "as_of": "2026-12-27",
   "orders": [
    {
@@ -234,8 +225,15 @@
     "date": "2020-07-24",
     "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/5f1ab35b4dfe4Order_Date_Sweets_24_07_2020.pdf",
     "listing_date_only": true,
-    "status": "no_later_change_found",
-    "reasons": []
+    "status": "uncertain",
+    "reasons": [
+     {
+      "relation": "replaces",
+      "quote": "In suppression of the previous order dated 24.02.2020 issued on the subject cited above, in the public interest and to ensure food safety, it has been decided that in case of non-packaged/loose sweets, the container/ tray holding sweets at the outlet for sale should display the \"Best Before Date\" of the product mandatorily with effect from ISt October, 2020.",
+      "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/5f7c1a3011fefOrder_Direction_Date_Sweets_25_09_2020.pdf",
+      "date": "2020-09-25"
+     }
+    ]
    },
    {
     "id": "2020-09-25-211d3c",
@@ -259,8 +257,15 @@
     "date": "2020-09-30",
     "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/5f757c14e5f11Letter_Display_Date_Sweets_01_10_2020.pdf",
     "listing_date_only": false,
-    "status": "no_later_change_found",
-    "reasons": []
+    "status": "uncertain",
+    "reasons": [
+     {
+      "relation": "withdraws",
+      "quote": "In view of the above, the aforesaid directions dated 25.09.2020 issued under Section- 3. 16(5) stands hereby withdrawn till further decision by the FSSAI in the matter.",
+      "url": "https://www.fssai.gov.in/docs/food-law/advisory-archieve/654b5a8a34050Letter%20for%20best%20before%20date%20in%20case%20of%20sweets.pdf",
+      "date": "2023-11-08"
+     }
+    ]
    },
    {
     "id": "2023-11-08-d4900b",

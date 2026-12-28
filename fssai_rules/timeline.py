@@ -34,6 +34,26 @@ def _ends(order_id: str, end: date | None, links: list[Link], seen: frozenset = 
     return end
 
 
+def _endings(order_id: str, verified: list[Link]) -> list[Link]:
+    """Links that end the whole order."""
+    return [l for l in verified if l.target_id == order_id and l.relation in ("withdraws", "replaces")
+            and l.scope == "whole"]
+
+
+def _lost_its_purpose(order_id: str, verified: list[Link], seen: frozenset = frozenset()) -> list[Link]:
+    """What ended the older orders, if this one only extends or explains orders that have all been ended."""
+    outgoing = [l for l in verified if l.source_id == order_id and l.target_type == "order" and l.relation != "confirms"]
+    if order_id in seen or any(l.relation not in ("extends", "clarifies") for l in outgoing):
+        return []
+    found = []
+    for target in dict.fromkeys(l.target_id for l in outgoing):
+        ended = _endings(target, verified) or _lost_its_purpose(target, verified, seen | {order_id})
+        if not ended:
+            return []
+        found += [l for l in ended if l not in found]
+    return found
+
+
 def status(order_id: str, orders: list[Order], links: list[Link], as_of: date) -> StatusResult:
     dates = {o.id: o.best_date for o in orders}
     order = next(o for o in orders if o.id == order_id)
@@ -42,7 +62,7 @@ def status(order_id: str, orders: list[Order], links: list[Link], as_of: date) -
     incoming = [l for l in verified if l.target_id == order_id]
     cancelled = {l.target_id for l in verified if l.relation == "withdraws" and l.scope == "whole"}
 
-    endings = [l for l in incoming if l.relation in ("withdraws", "replaces") and l.scope == "whole"]
+    endings = _endings(order_id, verified)
     if endings:
         sound = [l for l in endings if l.source_id not in cancelled]
         return StatusResult("withdrawn_or_replaced", sound) if sound else StatusResult("uncertain", endings)
@@ -72,6 +92,10 @@ def status(order_id: str, orders: list[Order], links: list[Link], as_of: date) -
     # Only cancelled orders changed it. It stands as before if a later order says so; otherwise nobody has said.
     if changes and not any(l.relation == "confirms" and l.source_id not in cancelled for l in incoming):
         return StatusResult("uncertain", changes)
+
+    lost = _lost_its_purpose(order_id, verified)
+    if lost:
+        return StatusResult("uncertain", lost)
     return StatusResult("no_later_change_found")
 
 

@@ -11,7 +11,7 @@ ROWS = list(csv.DictReader((LABELS / "questions.csv").open(encoding="utf-8", new
 
 def test_the_counts_of_each_kind():
     assert Counter((r["type"], r["split"]) for r in ROWS) == {
-        ("changed", "build"): 8, ("changed", "final"): 23, ("unchanged", "build"): 6, ("unchanged", "final"): 14,
+        ("changed", "build"): 8, ("changed", "final"): 24, ("unchanged", "build"): 6, ("unchanged", "final"): 13,
         ("unanswerable", "build"): 4, ("unanswerable", "final"): 11, ("translated", "build"): 4, ("translated", "final"): 11}
     assert Counter(r["language"] for r in ROWS if r["type"] == "translated") == {"hi": 8, "te": 7}
     assert len({r["id"] for r in ROWS}) == len(ROWS)
@@ -39,3 +39,8 @@ def test_a_translation_stays_with_its_original():
 def test_linked_questions_are_never_split():
     for pair in {r["pair_id"] for r in ROWS}:
         assert len({r["split"] for r in ROWS if r["pair_id"] == pair}) == 1, pair
+
+
+def test_bottled_water_no_longer_needs_bis_certification():
+    row = next(r for r in ROWS if r["id"] == "u09")
+    assert row["type"] == "changed" and row["correct_orders"] == "2024-11-29-ad4227" and row["dead_orders"] == "2019-11-27-14aec5"

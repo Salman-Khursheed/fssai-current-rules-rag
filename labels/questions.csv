@@ -38,7 +38,7 @@ u05,transfat,build,unchanged,en,"When can my bakery put up a ""Trans Fat Free"" 
 u06,claimfee,build,unchanged,en,What does it cost to get FSSAI approval for a health claim on my product?,"Rs 50,000 per application, for one product or ingredient and up to 3 claim statements.",2019-09-05-badf85,
 u07,statelic,final,unchanged,en,Our food factory's turnover is Rs 10 crore. Which kind of FSSAI licence do we need?,A state licence: above Rs 1.5 crore and up to Rs 50 crore.,2026-03-13-e82bee,
 u08,plantghee,final,unchanged,en,"Can I call my coconut-oil spread ""vegan butter""?",No. Dairy words such as butter and ghee may not be used for products that are not milk products.,2023-01-24-b2855f,
-u09,bis,final,unchanged,en,I want to import bottled mineral water. What certificate must the foreign maker have?,BIS certification.,2019-11-27-14aec5,
+u09,bis,final,changed,en,I want to import bottled mineral water. What certificate must the foreign maker have?,BIS certification stopped being compulsory for bottled water in October 2024 (FSSAI order of 29 November 2024).,2024-11-29-ad4227,2019-11-27-14aec5
 u10,beer,final,unchanged,en,Can we deliver beer through our food app with only an FSSAI licence?,No. You need permission or a no-objection certificate from the state excise department.,2019-11-21-e6c62c,
 u11,mela,final,unchanged,en,I want to run a food stall at a religious fair. How long is the seasonal registration valid and what is the fee?,"Up to 3 months, not renewable, Rs 100. Hawkers are exempt from the fee.",2025-10-22-06a3bb,
 u12,blend,final,unchanged,en,My cooking oil is 70% sunflower and 30% rice bran. Which oil's nutrition claim can I print?,"Only the claim for the major oil, sunflower.",2021-11-17-63a2ac,

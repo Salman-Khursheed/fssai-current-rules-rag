@@ -138,3 +138,45 @@ def test_a_change_made_by_a_cancelled_order_no_longer_counts():
     other = links + [make_link("end", relation="amends", target_id="old", state="verified")]
     result = status("old", orders, other, TODAY)
     assert result.status == "partly_changed" and [l.source_id for l in result.reasons] == ["end"]
+
+
+@pytest.mark.parametrize("relation", ["extends", "clarifies"])
+def test_an_order_that_only_serves_a_dead_one_is_uncertain(relation):
+    orders = [make_order("old", "Old", date(2020, 2, 1)), make_order("helper", "Helper", date(2020, 7, 1)),
+              make_order("end", "End", date(2023, 11, 8))]
+    helps = make_link("helper", relation, target_id="old", state="verified")
+    ends = make_link("end", "withdraws", target_id="old", state="verified")
+    result = status("helper", orders, [helps, ends], TODAY)
+    assert result.status == "uncertain" and [l.source_id for l in result.reasons] == ["end"]
+    assert status("helper", orders, [helps, ends], date(2021, 1, 1)).status == "no_later_change_found"
+    itself = make_link("helper", "withdraws", target_id="old", state="verified")
+    assert status("helper", orders, [helps, itself], TODAY).status == "no_later_change_found"
+    orders.append(make_order("alive", "Alive", date(2020, 1, 1)))
+    other = make_link("helper", "clarifies", target_id="alive", state="verified")
+    assert status("helper", orders, [helps, ends, other], TODAY).status == "no_later_change_found"
+
+
+def test_an_order_that_only_serves_an_uncertain_one_is_uncertain_too():
+    orders = [make_order("old", "Old", date(2020, 2, 1)), make_order("helper", "Helper", date(2020, 7, 1)),
+              make_order("new", "New", date(2020, 9, 25)), make_order("end", "End", date(2023, 11, 8))]
+    links = [make_link("helper", "extends", target_id="old", state="verified"),
+             make_link("new", "replaces", target_id="old", state="verified"),
+             make_link("end", "withdraws", target_id="new", state="verified")]
+    assert status("old", orders, links, TODAY).status == "uncertain"
+    result = status("helper", orders, links, TODAY)
+    assert result.status == "uncertain" and [l.source_id for l in result.reasons] == ["new"]
+
+
+def test_an_extension_of_an_extension_follows_the_first_order():
+    orders = [make_order(i, i, date(2020, n, 1)) for n, i in enumerate(("old", "first", "second", "end"), 1)]
+    links = [make_link("first", "extends", target_id="old", state="verified"),
+             make_link("second", "extends", target_id="first", state="verified"),
+             make_link("end", "withdraws", target_id="old", state="verified")]
+    result = status("second", orders, links, TODAY)
+    assert result.status == "uncertain" and [l.source_id for l in result.reasons] == ["end"]
+
+
+def test_orders_that_explain_each_other_do_not_loop():
+    orders = [make_order("a", "A", date(2020, 1, 1)), make_order("b", "B", date(2020, 2, 1))]
+    links = [make_link("a", "clarifies", target_id="b", state="verified"), make_link("b", "clarifies", target_id="a", state="verified")]
+    assert status("a", orders, links, TODAY).status == "no_later_change_found"
