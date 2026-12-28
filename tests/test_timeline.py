@@ -61,16 +61,16 @@ def test_a_pause_can_be_extended_by_a_later_order():
 def test_expiry_and_extension():
     orders, links = pair("extends", until_date=date(2024, 12, 31))
     orders[0].valid_until = date(2023, 12, 31)
-    assert status("old", orders, [], date(2023, 12, 31)).status == "no_later_change_found"
+    assert status("old", orders, [], date(2023, 12, 31)).status == "partly_changed"
     assert status("old", orders, [], date(2024, 1, 1)).status == "expired"
-    assert status("old", orders, links, date(2024, 1, 1)).status == "no_later_change_found"
+    assert status("old", orders, links, date(2024, 1, 1)).status == "partly_changed"
     assert status("old", orders, links, date(2025, 1, 1)).status == "expired"
 
 
 def test_an_open_ended_extension_does_not_expire():
     orders, links = pair("extends")
     orders[0].valid_until = date(2023, 12, 31)
-    assert status("old", orders, links, TODAY).status == "no_later_change_found"
+    assert status("old", orders, links, TODAY).status == "partly_changed"
 
 
 def test_withdrawal_that_was_itself_withdrawn_is_uncertain():
@@ -119,3 +119,9 @@ def test_related_orders_put_changes_first_and_respect_the_limit(ors_links):
     assert ORS_JULY_2022 not in found
     assert related(ORS_JULY_2022, ors_links, hops=1) == [ORS_WITHDRAWAL]
     assert len(related(ORS_JULY_2022, ors_links, limit=2)) == 2
+
+
+def test_an_order_whose_deadline_was_moved_counts_as_changed():
+    orders, links = pair("extends", until_date=date(2024, 12, 31))
+    found = status("old", orders, links, TODAY)
+    assert found.status == "partly_changed" and found.reasons == links

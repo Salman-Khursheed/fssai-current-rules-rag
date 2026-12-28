@@ -119,7 +119,7 @@ def _decisions(path: Path) -> dict[str, str]:
 def write_review(links: list[Link], orders: list[Order], path: Path) -> None:
     """List unsettled links for a person to decide, keeping decisions already made.
 
-    decision is an order id, or "none" if there is no such order in the catalogue.
+    decision is an order id, several separated by ";", or "none" if there is no such order in the catalogue.
     """
     titles, made = {o.id: o.title for o in orders}, _decisions(path)
     with path.open("w", encoding="utf-8-sig", newline="") as f:
@@ -139,10 +139,11 @@ def apply_review(links: list[Link], path: Path) -> list[Link]:
     for l in links:
         choice = made.get(_key(l), "") if l.state == "needs_review" else ""
         if choice.lower() == "none":
-            l = replace(l, state="rejected", candidates=())
+            settled.append(replace(l, state="rejected", candidates=()))
         elif choice:
-            l = replace(l, state="verified", target_id=choice, candidates=())
-        settled.append(l)
+            settled += [replace(l, state="verified", target_id=i.strip(), candidates=()) for i in choice.split(";")]
+        else:
+            settled.append(l)
     return settled
 
 

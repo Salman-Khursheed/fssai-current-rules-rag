@@ -117,3 +117,18 @@ def test_repeated_entries_are_not_possible_targets(tmp_path):
     scope = tmp_path / "scope.csv"
     scope.write_text("id,include,reason\na,yes,\nb,no,duplicate entry\nc,no,staff or portal notice\n", encoding="utf-8")
     assert duplicates(scope) == {"b"}
+
+
+def test_a_blanket_change_can_be_settled_as_several_orders(tmp_path):
+    from dataclasses import replace
+
+    from fssai_rules import verify
+    from fssai_rules.models import Link
+
+    link = Link(source_id="s", relation="replaces", target_type="order", target_id="", target_date=None, target_file_no="",
+                target_subject="all previous orders", scope="whole", quote="supersedes all previous orders",
+                effective_date=None, until_date=None, state="needs_review")
+    path = tmp_path / "review.csv"
+    path.write_text(f"key,decision\n{verify._key(link)},a; b\n", encoding="utf-8")
+    settled = verify.apply_review([link], path)
+    assert [(l.target_id, l.state) for l in settled] == [("a", "verified"), ("b", "verified")]

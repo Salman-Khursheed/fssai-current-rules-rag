@@ -65,7 +65,7 @@ def status(order_id: str, orders: list[Order], links: list[Link], as_of: date) -
         if end and as_of > end:
             return StatusResult("expired", [l for l in incoming if l.relation == "extends"])
 
-    changes = [l for l in incoming if l.relation == "amends" or l.relation in ("withdraws", "replaces")]
+    changes = [l for l in incoming if l.relation in ("amends", "extends", "withdraws", "replaces")]
     if changes:
         return StatusResult("partly_changed", changes)
     return StatusResult("no_later_change_found")
