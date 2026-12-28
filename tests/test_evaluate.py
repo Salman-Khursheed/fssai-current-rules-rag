@@ -4,10 +4,10 @@ import pytest
 from fssai_rules.evaluate import collect_answers, make_blind_sheet, paired_interval, per_question, score
 
 QUESTIONS = pd.DataFrame([
-    dict(id="q1", pair_id="p1", type="changed", language="en", question="Q1", expected_answer="E1"),
-    dict(id="q2", pair_id="p2", type="changed", language="en", question="Q2", expected_answer="E2"),
-    dict(id="q3", pair_id="p3", type="unanswerable", language="en", question="Q3", expected_answer="E3"),
-    dict(id="q4", pair_id="p1", type="translated", language="hi", question="Q4", expected_answer="E1"),
+    dict(id="q1", pair_id="p1", type="changed", language="en", question="Q1", expected_answer="E1", correct_orders="new1", dead_orders="old1"),
+    dict(id="q2", pair_id="p2", type="changed", language="en", question="Q2", expected_answer="E2", correct_orders="new2", dead_orders="old2"),
+    dict(id="q3", pair_id="p3", type="unanswerable", language="en", question="Q3", expected_answer="E3", correct_orders="", dead_orders=""),
+    dict(id="q4", pair_id="p1", type="translated", language="hi", question="Q4", expected_answer="E1", correct_orders="new1", dead_orders="old1"),
 ])
 
 
@@ -117,3 +117,18 @@ def test_collect_answers_runs_every_system_and_can_resume(tmp_path):
     calls.clear()
     result = collect_answers(QUESTIONS, lambda s, q: calls.append(s) or Answer(True, "a"), path)
     assert len(result) == 12 and len(calls) == 8
+
+
+def test_a_translated_question_counts_by_what_it_asks():
+    questions = pd.DataFrame([
+        dict(id="t1", pair_id="p1", type="translated", correct_orders="", dead_orders=""),
+        dict(id="t2", pair_id="p2", type="translated", correct_orders="new", dead_orders="old")])
+    rows = [(1, "t1", "A", "no", "yes"), (2, "t1", "B", "no", "yes"), (3, "t1", "C", "no", "yes"),
+            (4, "t2", "A", "yes", "no"), (5, "t2", "B", "no", "no"), (6, "t2", "C", "no", "no")]
+    sheet = pd.DataFrame([dict(row=r, stale=s, correct="no", citation_supports="no", declined=d) for r, _, _, s, d in rows])
+    key = pd.DataFrame([dict(row=r, question_id=q, system=x) for r, q, x, _, _ in rows])
+    table = score(sheet, key, questions).set_index(["system", "measure"])
+    assert table.loc[("A", "declined_rightly"), ["count", "n"]].tolist() == [1, 1]
+    assert table.loc[("A", "declined_wrongly"), ["count", "n"]].tolist() == [0, 1]
+    assert table.loc[("A", "stale"), "n"] == 0
+    assert table.loc[("A", "stale_with_translations"), ["count", "n"]].tolist() == [1, 1]

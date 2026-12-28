@@ -51,9 +51,11 @@ def _read_grades(sheet: pd.DataFrame, key: pd.DataFrame, questions: pd.DataFrame
 
 def _rows_for(measure: str, rows: pd.DataFrame) -> tuple[pd.DataFrame, str]:
     """Which rows count towards a measure, and which grade it uses."""
-    unanswerable = rows["type"] == "unanswerable"
+    # Told by the orders a question names, not its type, because translated questions are of every kind.
+    unanswerable = rows["correct_orders"] == ""
     return {
         "stale": (rows[rows["type"] == "changed"], "stale"),
+        "stale_with_translations": (rows[rows["dead_orders"] != ""], "stale"),
         "correct": (rows, "correct"),
         "citation_supports": (rows[rows["declined"] == 0], "citation_supports"),
         "declined_rightly": (rows[unanswerable], "declined"),
@@ -61,7 +63,7 @@ def _rows_for(measure: str, rows: pd.DataFrame) -> tuple[pd.DataFrame, str]:
     }[measure]
 
 
-MEASURES = ("stale", "correct", "citation_supports", "declined_rightly", "declined_wrongly")
+MEASURES = ("stale", "stale_with_translations", "correct", "citation_supports", "declined_rightly", "declined_wrongly")
 
 
 def score(sheet: pd.DataFrame, key: pd.DataFrame, questions: pd.DataFrame) -> pd.DataFrame:
@@ -95,7 +97,7 @@ def summarise(sheet: pd.DataFrame, key: pd.DataFrame, questions: pd.DataFrame) -
     """The scores, with the interval for C minus each other system wherever all three have the same rows."""
     table = score(sheet, key, questions)
     for other in ("A", "B"):
-        for measure in ("stale", "correct", "declined_rightly", "declined_wrongly"):
+        for measure in ("stale", "stale_with_translations", "correct", "declined_rightly", "declined_wrongly"):
             wide = per_question(sheet, key, questions, measure)
             if wide.empty:
                 continue
