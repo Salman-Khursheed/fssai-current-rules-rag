@@ -1,0 +1,5 @@
+# What the demo page needs (Streamlit Community Cloud installs this file). It shows saved answers,
+# so it needs no API key and no order database. pyproject.toml lists what the whole project needs.
+numpy==2.5.5
+rank-bm25==0.2.2
+streamlit==1.69.0
